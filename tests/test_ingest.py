@@ -123,10 +123,24 @@ def test_enumeration_without_markers_stays_with_its_lead_in(out):
     assert not any(c["text"][:1].islower() for c in out["chunks"])
 
 
+def test_roman_numeral_sections_are_headings():
+    from rag.ingest.chunking import parse_sections
+    secs = parse_sections("II. Порядок відрядження в межах України\n4. Строк не може перевищувати 30 днів.\n"
+                          "III. Порядок відрядження за кордон\n4. Строк не може перевищувати 60 днів.")
+    assert [s.path for s in secs] == [["II. Порядок відрядження в межах України"], ["III. Порядок відрядження за кордон"]]
+
+
 def test_heading_continuation_line_joins_heading():
     from rag.ingest.chunking import parse_sections
     secs = parse_sections("Додаток 1\nдо постанови Кабінету Міністрів України\nСУМИ витрат на відрядження")
     assert secs[0].path == ["Додаток 1 до постанови Кабінету Міністрів України"]
+
+
+def test_faq_bold_questions_become_sections(out):
+    sections = {c["section"].split(" › ")[-1] for c in by_doc(out, "faq")}
+    assert "Що робити, якщо чек загублено?" in sections
+    lost = next(c for c in by_doc(out, "faq") if c["section"].endswith("чек загублено?"))
+    assert "дублікат" in lost["text"] and "Слип" not in lost["text"]
 
 
 def test_paren_points_in_rro_law(out):

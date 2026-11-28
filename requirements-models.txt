@@ -1,0 +1,7 @@
+# Local reranker (bge-reranker-v2-m3) for the machine that computes rerank scores.
+# Not needed in CI: CI runs on the scores cached in data/index/rerank_cache.json.
+# CPU-only torch keeps the install ~200 MB instead of ~2 GB of CUDA libraries:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements-models.txt
+-r requirements.txt
+sentence-transformers>=3.0

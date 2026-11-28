@@ -1,0 +1,114 @@
+# Питання для оцінки пошуку (крок 2). Для кожного відомо, де в корпусі відповідь:
+# relevant — чанк вважається правильним, якщо він з цього документа і містить цей фрагмент тексту
+# (прив'язка до тексту, а не до chunk_id, переживає зміну chunking і дає чесне порівняння structural vs fixed).
+# forbidden — документи, яких НЕ має бути в top-10: застаріла редакція або документ з чужою групою доступу.
+# Кожен фрагмент перевірено за текстом data/processed/chunks.jsonl.
+# Після першого прогону переглянуто всі top-1, які не зараховано: 4 з них справді містять відповідь
+# (r02, r03, r07, r08) — розмітку доповнено (позначено «додано після перевірки top-1»). Решта промахів
+# (r04: знайдено строк закордонного відрядження замість внутрішнього; r06, r09) — справжні помилки пошуку.
+
+- id: r01
+  question: Яка максимальна сума добових за кордоном не оподатковується ПДФО?
+  relevant:
+    - {doc: pku_st170, contains: "80 євро"}
+    - {doc: zir_40109, contains: "80 євро"}
+    - {doc: zir_41033, contains: "80 євро"}
+
+- id: r02
+  question: Який граничний розмір добових при відрядженні в межах України не включається до доходу працівника?
+  relevant:
+    - {doc: pku_st170, contains: "0,1 розміру мінімальної заробітної плати"}
+    - {doc: zir_40109, contains: "0,1 розміру мінімальної заробітної плати"}
+    - {doc: zir_41033, contains: "0,1 розміру мінімальної заробітної плати"}   # додано після перевірки top-1
+
+- id: r03
+  question: До якого строку працівник має подати звіт про використання коштів після повернення з відрядження?
+  relevant:
+    - {doc: mfu_59, contains: "п'ятого банківського дня"}
+    - {doc: pku_st170, contains: "п'ятого банківського дня"}
+    - {doc: mfu_841, contains: "п'ятого банківського дня"}
+    - {doc: zir_43460, contains: "п'ятого банківського дня"}   # додано після перевірки top-1
+
+- id: r04
+  question: Який максимальний строк службового відрядження в межах України?
+  relevant:
+    - {doc: mfu_59, contains: "30 календарних днів"}
+
+- id: r05
+  question: На який найдовший строк можна відрядити працівника за кордон?
+  relevant:
+    - {doc: mfu_59, contains: "60 календарних днів"}
+
+- id: r06
+  question: Як зменшуються добові за кордоном, якщо приймаюча сторона безоплатно забезпечує одноразовим харчуванням?
+  relevant:
+    - {doc: mfu_59, contains: "при одноразовому"}
+    - {doc: zir_40961, contains: "одноразов"}
+
+- id: r07
+  question: Скільки років треба зберігати контрольні стрічки реєстратора розрахункових операцій?
+  relevant:
+    - {doc: rro_law_st3, contains: "протягом трьох років"}
+    - {doc: dps_ternopil_el_fisk_dokumenty, contains: "протягом 3 років"}   # додано після перевірки top-1
+
+- id: r08
+  question: Що зазначається в рядку 19 фіскального касового чека?
+  relevant:
+    - {doc: zir_42752, contains: "рядку 19"}
+    - {doc: zir_42752, contains: "рядок 19"}   # той самий документ, інший відмінок; додано після перевірки top-1
+    - {doc: mfu_601_zminy_polozhennia, contains: "(рядок 19)"}
+
+- id: r09
+  question: Який формат QR-коду на фіскальному чеку для перевірки в системі ДПС?
+  relevant:
+    - {doc: mfu_601_zminy_polozhennia, contains: "cashregs/check"}
+    - {doc: zir_42677, contains: "QR"}
+    - {doc: dps_kyiv_pamiatka_rozr_dokumenty, contains: "QR"}
+
+- id: r10
+  question: Чи можна додати до авансового звіту слип платіжного термінала замість фіскального чека?
+  relevant:
+    - {doc: internal_faq_avansovyi_zvit, contains: "Слип"}
+    - {doc: internal_polozhennia_2025, contains: "сліп"}
+    - {doc: internal_perevirka_cheka, contains: "слип"}
+
+- id: r11
+  question: Який ліміт на проживання в готелі за ніч у відрядженні?
+  as_of: 2025-09-01
+  relevant:
+    - {doc: internal_polozhennia_2025, contains: "2000 грн за ніч"}
+    - {doc: internal_faq_avansovyi_zvit, contains: "2000 грн"}
+  forbidden: [internal_polozhennia_2024]
+  note: пастка «застаріла версія» — на цю дату діє редакція 2025
+
+- id: r12
+  question: Який ліміт на проживання в готелі за ніч у відрядженні?
+  as_of: 2024-06-01
+  relevant:
+    - {doc: internal_polozhennia_2024, contains: "1500 грн за ніч"}
+  forbidden: [internal_polozhennia_2025, internal_faq_avansovyi_zvit]
+  note: те саме питання, дата чека 2024 — правильна стара редакція
+
+- id: r13
+  question: Який ліміт на проживання в готелі для директора?
+  groups: [all, accounting]
+  relevant:
+    - {doc: internal_nakaz_limity_kerivnykiv, contains: "3500 грн"}
+
+- id: r14
+  question: Який ліміт на проживання в готелі для директора?
+  groups: [all]
+  relevant: []
+  forbidden: [internal_nakaz_limity_kerivnykiv]
+  note: доступ — наказ бачить лише бухгалтерія; питання лише на витік, у recall не входить
+
+- id: r15
+  question: Чи входить вартість харчування, включеної у квиток, до витрат на відрядження?
+  relevant:
+    - {doc: zir_40961, contains: "проїзн"}
+    - {doc: mfu_59, contains: "до проїзних документів"}
+
+- id: r16
+  question: Що робити працівнику, якщо він загубив чек з відрядження?
+  relevant:
+    - {doc: internal_faq_avansovyi_zvit, contains: "дублікат"}

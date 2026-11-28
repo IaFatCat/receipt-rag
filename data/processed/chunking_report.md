@@ -1,11 +1,11 @@
-# Chunking report — dataset `bf496e628aa69b7d`
+# Chunking report — dataset `99da68643f2f386c`
 
 Документів у sources.yaml: 37, проіндексовано: 37, формати: docx, html, md, pdf.
 
 | Стратегія | Чанків | Сер. токенів | Макс. токенів | Початок посеред речення | Розрізані рядки таблиць | Розрізані одиниці (пункти, абзаци, таблиці) |
 |---|---|---|---|---|---|---|
-| structural 400 | 360 | 286 | 434 | 0 | 0 | 43 з 815 |
-| fixed 400/60 | 317 | 375 | 400 | 156 | 4 | 160 з 815 |
+| structural 400 | 365 | 282 | 434 | 0 | 0 | 43 з 808 |
+| fixed 400/60 | 317 | 375 | 400 | 156 | 4 | 159 з 808 |
 
 | Документ | Статус | Чанків | Діє з → до |
 |---|---|---|---|
@@ -14,7 +14,7 @@
 | pku_st170 | ok | 59 | ? → now |
 | rro_law_st3 | ok | 7 | ? → now |
 | kmu_98_ed2013 | ok | 17 | 2013-02-28 → now |
-| mfu_59 | ok | 55 | 2013-08-30 → now |
+| mfu_59 | ok | 56 | 2013-08-30 → now |
 | mfu_841 | ok | 8 | 2015-09-28 → now |
 | mfu_88 | ok | 18 | 2013-07-12 → now |
 | kzpp_st121 | ok | 1 | ? → now |
@@ -44,5 +44,5 @@
 | internal_polozhennia_2024 | ok | 5 | 2024-01-01 → 2025-07-01 |
 | internal_polozhennia_2025 | ok | 5 | 2025-07-01 → now |
 | internal_nakaz_limity_kerivnykiv | ok | 3 | 2025-07-01 → now |
-| internal_faq_avansovyi_zvit | ok | 4 | 2025-07-01 → now |
+| internal_faq_avansovyi_zvit | ok | 8 | 2025-07-01 → now |
 | internal_perevirka_cheka | ok | 4 | 2025-07-01 → now |

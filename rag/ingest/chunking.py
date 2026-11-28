@@ -36,15 +36,25 @@ LEGAL_HEADINGS = [   # (regex, level): level decides what a new heading closes
     (re.compile(r"^(?:Глава|ГЛАВА)\s+\d+"), 3),
     (re.compile(r"^Стаття\s+\d+(?:[.-]\d+)*"), 4),
     (re.compile(r"^(?:Додаток|ДОДАТОК)(?:\s+\d+)?\s*$"), 2),
+    # 'III. Порядок відрядження за кордон' (Інструкція № 59): without it points 1-4 of sections II and III
+    # share one path, and «в межах України» / «за кордон» cannot be told apart by retrieval or citation
+    (re.compile(r"^[IVX]{1,5}\.\s+[А-ЯІЇЄҐA-Z][^.]{2,120}$"), 2),
 ]
 POINT = re.compile(r"^(\d+(?:\.\d+)*)\.\s+\S")          # '2. Установити...', '170.9.1. витрати...'
 PAREN_POINT = re.compile(r"^(\d+)\)\s+\S")              # '1) проводити розрахункові операції ...'
+
+
+BOLD_LINE = re.compile(r"^\*\*([^*]{3,200})\*\*$")       # '**Що робити, якщо чек загублено?**' in FAQ
 
 
 def heading_of(line: str) -> tuple[int, str] | None:
     s = line.strip()
     if m := MD_HEADING.match(s):
         return len(m.group(1)), m.group(2).strip()
+    if m := BOLD_LINE.match(s):
+        # a line that is bold as a whole is a question / sub-title: one Q&A pair = one section, so a FAQ chunk
+        # does not mix three different answers (diluted embeddings, wrong citation)
+        return 5, m.group(1).strip()
     for rx, level in LEGAL_HEADINGS:
         if rx.match(s) and len(s) < 250:
             return level, s

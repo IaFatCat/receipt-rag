@@ -21,3 +21,16 @@ jobs:
       - run: pytest -q
         env:
           TIKTOKEN_CACHE_DIR: ${{ github.workspace }}/.tiktoken-cache
+      # Retrieval evaluation on the cached vectors / rerank scores (no Ollama, no torch in CI).
+      # Runs once data/index/embeddings.npz is committed.
+      - name: eval-retrieval (cache only)
+        if: hashFiles('data/index/embeddings.npz') != ''
+        run: python main.py eval-retrieval
+        env:
+          RAG_CACHE_ONLY: "1"
+          TIKTOKEN_CACHE_DIR: ${{ github.workspace }}/.tiktoken-cache
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('evals/results/retrieval.md') != ''
+        with:
+          name: retrieval-report
+          path: evals/results/

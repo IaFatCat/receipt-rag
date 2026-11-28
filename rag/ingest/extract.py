@@ -207,6 +207,7 @@ def extract_pdf(path: Path) -> ExtractResult:
     with pdfplumber.open(path) as pdf:
         meta_title = (pdf.metadata or {}).get("Title", "") or ""
         for page in pdf.pages:
+            page = page.dedupe_chars()          # 'bold' faked by printing every glyph twice -> doubled text
             tables = [t for t in page.find_tables() if _is_real_table(t, page)]
             boxes = [t.bbox for t in tables]
 

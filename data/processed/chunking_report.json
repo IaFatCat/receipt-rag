@@ -1,5 +1,5 @@
 {
-  "dataset_version": "bf496e628aa69b7d",
+  "dataset_version": "99da68643f2f386c",
   "documents": {
     "pku_st44": {
       "file": "law/pku_st44.html",
@@ -13,7 +13,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 1,
-      "cached": false
+      "cached": true
     },
     "pku_st140": {
       "file": "law/pku_st140.html",
@@ -27,7 +27,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 7,
-      "cached": false
+      "cached": true
     },
     "pku_st170": {
       "file": "law/pku_st170.html",
@@ -41,7 +41,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 4,
-      "cached": false
+      "cached": true
     },
     "rro_law_st3": {
       "file": "law/rro_law_st3.html",
@@ -55,7 +55,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 14,
-      "cached": false
+      "cached": true
     },
     "kmu_98_ed2013": {
       "file": "regulation/kmu_98_ed2013.html",
@@ -69,13 +69,13 @@
       "valid_to": null,
       "is_current": false,
       "amendment_notes": 7,
-      "cached": false
+      "cached": true
     },
     "mfu_59": {
       "file": "order/mfu_59_instr_vidriadzhennia.html",
       "status": "ok",
       "note": "",
-      "chunks": 55,
+      "chunks": 56,
       "raw_hash": "0a245145f6edd4c5efceb53892d34774b55c070cb7bb5c73f28bab0d195d84e7",
       "doc_hash": "2e5aa7da256215e9405995e89bbf37e46eb3ff15eff6e2ba93eee74aab8ee807",
       "work": "mfu_59",
@@ -83,7 +83,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 24,
-      "cached": false
+      "cached": true
     },
     "mfu_841": {
       "file": "order/mfu_841_avansovyi_zvit.html",
@@ -97,7 +97,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "mfu_88": {
       "file": "order/mfu_88_pervynni_dokumenty.html",
@@ -111,7 +111,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 29,
-      "cached": false
+      "cached": true
     },
     "kzpp_st121": {
       "file": "law/kzpp_st121.html",
@@ -125,7 +125,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "buh_law_st9": {
       "file": "law/buh_law_st9.html",
@@ -139,7 +139,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 12,
-      "cached": false
+      "cached": true
     },
     "mfu_601": {
       "file": "pdf/mfu_601_zminy_do_nakazu_13.pdf",
@@ -153,7 +153,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "mfu_601_zminy_polozhennia": {
       "file": "pdf/mfu_601_zminy_polozhennia.pdf",
@@ -167,7 +167,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "dps_kyiv_pamiatka_rozr_dokumenty": {
       "file": "pdf/dps_kyiv_pamiatka_zminy_rozr_dokumentiv.pdf",
@@ -181,7 +181,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "dps_ternopil_el_fisk_dokumenty": {
       "file": "pdf/dps_ternopil_elektronni_fiskalni_dokumenty.pdf",
@@ -195,7 +195,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_40109": {
       "file": "zir/zir_40109.html",
@@ -209,7 +209,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_40961": {
       "file": "zir/zir_40961.html",
@@ -223,7 +223,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_40347": {
       "file": "zir/zir_40347.html",
@@ -237,7 +237,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_40287": {
       "file": "zir/zir_40287.html",
@@ -251,7 +251,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_41033": {
       "file": "zir/zir_41033.html",
@@ -265,7 +265,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_40944": {
       "file": "zir/zir_40944.html",
@@ -279,7 +279,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_41235": {
       "file": "zir/zir_41235.html",
@@ -293,7 +293,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_43460": {
       "file": "zir/zir_43460.html",
@@ -307,7 +307,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_41008": {
       "file": "zir/zir_41008.html",
@@ -321,7 +321,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_28201": {
       "file": "zir/zir_28201.html",
@@ -335,7 +335,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_42677": {
       "file": "zir/zir_42677.html",
@@ -349,7 +349,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_41600": {
       "file": "zir/zir_41600.html",
@@ -363,7 +363,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_37482": {
       "file": "zir/zir_37482.html",
@@ -377,7 +377,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_43269": {
       "file": "zir/zir_43269.html",
@@ -391,7 +391,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_42752": {
       "file": "zir/zir_42752.html",
@@ -405,7 +405,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_42765": {
       "file": "zir/zir_42765.html",
@@ -419,7 +419,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_40756": {
       "file": "zir/zir_40756.html",
@@ -433,7 +433,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "zir_42877": {
       "file": "zir/zir_42877.html",
@@ -447,7 +447,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "internal_polozhennia_2024": {
       "file": "internal/polozhennia_vidriadzhennia_2024.docx",
@@ -461,7 +461,7 @@
       "valid_to": "2025-07-01",
       "is_current": false,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "internal_polozhennia_2025": {
       "file": "internal/polozhennia_vidriadzhennia_2025.docx",
@@ -475,7 +475,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "internal_nakaz_limity_kerivnykiv": {
       "file": "internal/nakaz_limity_kerivnykiv.docx",
@@ -489,13 +489,13 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "internal_faq_avansovyi_zvit": {
       "file": "internal/faq_avansovyi_zvit.md",
       "status": "ok",
       "note": "",
-      "chunks": 4,
+      "chunks": 8,
       "raw_hash": "1a51dfcd1024edae65b25e747951526b259332ffb57f78470681d0a6aadf3ff5",
       "doc_hash": "430ff0656ce38c97338a556c142d6140354d048887e6c5ba7f8256925ad92fac",
       "work": "internal_faq_avansovyi_zvit",
@@ -503,7 +503,7 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     },
     "internal_perevirka_cheka": {
       "file": "internal/instruktsiia_perevirka_cheka.md",
@@ -517,18 +517,18 @@
       "valid_to": null,
       "is_current": true,
       "amendment_notes": 0,
-      "cached": false
+      "cached": true
     }
   },
   "chunking": {
     "structural": {
-      "chunks": 360,
+      "chunks": 365,
       "starts_mid_sentence": 0,
       "cut_table_rows": 0,
-      "avg_tokens": 286,
+      "avg_tokens": 282,
       "max_tokens": 434,
       "units_split": 43,
-      "units_total": 815
+      "units_total": 808
     },
     "fixed": {
       "chunks": 317,
@@ -536,8 +536,8 @@
       "cut_table_rows": 4,
       "avg_tokens": 375,
       "max_tokens": 400,
-      "units_split": 160,
-      "units_total": 815
+      "units_split": 159,
+      "units_total": 808
     }
   },
   "site_boilerplate_lines": {

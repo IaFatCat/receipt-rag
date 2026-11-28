@@ -1,0 +1,1766 @@
+{
+ "configs": {
+  "structural/dense": {
+   "questions": 15,
+   "hit@1": 0.733,
+   "hit@5": 1.0,
+   "hit@10": 1.0,
+   "recall@5": 0.719,
+   "recall@10": 0.812,
+   "mrr@10": 0.824,
+   "leaks": 0
+  },
+  "structural/bm25": {
+   "questions": 15,
+   "hit@1": 0.6,
+   "hit@5": 0.933,
+   "hit@10": 1.0,
+   "recall@5": 0.625,
+   "recall@10": 0.781,
+   "mrr@10": 0.754,
+   "leaks": 0
+  },
+  "structural/hybrid": {
+   "questions": 15,
+   "hit@1": 0.6,
+   "hit@5": 1.0,
+   "hit@10": 1.0,
+   "recall@5": 0.719,
+   "recall@10": 0.781,
+   "mrr@10": 0.778,
+   "leaks": 0
+  },
+  "structural/hybrid_rerank": {
+   "questions": 15,
+   "hit@1": 0.8,
+   "hit@5": 0.933,
+   "hit@10": 1.0,
+   "recall@5": 0.781,
+   "recall@10": 0.938,
+   "mrr@10": 0.863,
+   "leaks": 0
+  },
+  "fixed/dense": {
+   "questions": 15,
+   "hit@1": 0.733,
+   "hit@5": 0.867,
+   "hit@10": 0.867,
+   "recall@5": 0.594,
+   "recall@10": 0.719,
+   "mrr@10": 0.8,
+   "leaks": 0
+  },
+  "fixed/bm25": {
+   "questions": 15,
+   "hit@1": 0.733,
+   "hit@5": 1.0,
+   "hit@10": 1.0,
+   "recall@5": 0.688,
+   "recall@10": 0.844,
+   "mrr@10": 0.85,
+   "leaks": 0
+  },
+  "fixed/hybrid": {
+   "questions": 15,
+   "hit@1": 0.8,
+   "hit@5": 0.933,
+   "hit@10": 0.933,
+   "recall@5": 0.719,
+   "recall@10": 0.812,
+   "mrr@10": 0.856,
+   "leaks": 0
+  },
+  "fixed/hybrid_rerank": {
+   "questions": 15,
+   "hit@1": 0.667,
+   "hit@5": 1.0,
+   "hit@10": 1.0,
+   "recall@5": 0.781,
+   "recall@10": 0.938,
+   "mrr@10": 0.811,
+   "leaks": 0
+  }
+ },
+ "per_question": {
+  "structural/dense": [
+   {
+    "id": "r01",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 2,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_41033#0001 (що відряджена ФО протягом доби перебувала  › Повна відповідь)",
+     "zir_40347#0002 (О, якщо сума добових витрат, використаних  › Повна відповідь)",
+     "zir_41033#0000 ( відряджена ФО протягом доби перебувала  › Коротка відповідь)"
+    ]
+   },
+   {
+    "id": "r02",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_41033#0001 (що відряджена ФО протягом доби перебувала  › Повна відповідь)",
+     "zir_40109#0001 ( оподатковуваного доходу платника податку? › Повна відповідь)",
+     "zir_40109#0003 ( оподатковуваного доходу платника податку? › Повна відповідь)"
+    ]
+   },
+   {
+    "id": "r03",
+    "first_relevant_rank": 1,
+    "covered@5": 3,
+    "covered@10": 3,
+    "n_relevant": 4,
+    "leaked": [],
+    "top3": [
+     "zir_43460#0003 (нізацій, що повністю або частково фінансую › Повна відповідь)",
+     "mfu_59#0050 (ни та за кордон › III. Порядок відрядження за кордон › п. 17)",
+     "mfu_841#0004 (ористання коштів, виданих на відрядження або під звіт › п. 3)"
+    ]
+   },
+   {
+    "id": "r04",
+    "first_relevant_rank": 3,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#0025 (и та за кордон › III. Порядок відрядження за кордон › п. 1–3)",
+     "mfu_59#0041 ( та за кордон › III. Порядок відрядження за кордон › п. 16.1)",
+     "mfu_59#0009 (за кордон › II. Порядок відрядження в межах України › п. 1–3)"
+    ]
+   },
+   {
+    "id": "r05",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#0025 (и та за кордон › III. Порядок відрядження за кордон › п. 1–3)",
+     "mfu_59#0026 (їни та за кордон › III. Порядок відрядження за кордон › п. 4)",
+     "mfu_59#0009 (за кордон › II. Порядок відрядження в межах України › п. 1–3)"
+    ]
+   },
+   {
+    "id": "r06",
+    "first_relevant_rank": 5,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "mfu_59#0049 ( та за кордон › III. Порядок відрядження за кордон › п. 16.8)",
+     "zir_41033#0004 (що відряджена ФО протягом доби перебувала  › Повна відповідь)",
+     "zir_41033#0000 ( відряджена ФО протягом доби перебувала  › Коротка відповідь)"
+    ]
+   },
+   {
+    "id": "r07",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "dps_ternopil_el_fisk_dokumenty#0001 ()",
+     "rro_law_st3#0004 ( реєстраторів розрахункових операцій › Стаття 3. › п. 9)–12))",
+     "rro_law_st3#0001 (я реєстраторів розрахункових операцій › Стаття 3. › п. 3)–6))"
+    ]
+   },
+   {
+    "id": "r08",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_42752#0001 (нту, талон, жетон тощо)» фіскального касов › Повна відповідь)",
+     "zir_42877#0001 (в рядках 18 та 19 фіскального чека під час › Повна відповідь)",
+     "zir_42752#0005 (нту, талон, жетон тощо)» фіскального касов › Повна відповідь)"
+    ]
+   },
+   {
+    "id": "r09",
+    "first_relevant_rank": 3,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#0004 (іт › Документи › Чи потрібно друкувати електронний чек ПРРО?)",
+     "internal_perevirka_cheka#0001 ( перед прийняттям до авансового звіту › Що перевірити в чеку)",
+     "zir_42677#0007 (024 № 601, повинен містити фіскальний чек? › Повна відповідь)"
+    ]
+   },
+   {
+    "id": "r10",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#0003 (ти › Чи приймається слип (квитанція термінала) замість чека?)",
+     "internal_perevirka_cheka#0002 (ірка чека перед прийняттям до авансового звіту › Порядок дій)",
+     "zir_42877#0002 (в рядках 18 та 19 фіскального чека під час › Повна відповідь)"
+    ]
+   },
+   {
+    "id": "r11",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#0006 (иклад Авто»: авансовий звіт › Ліміти › Який ліміт на готель?)",
+     "internal_polozhennia_2025#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)",
+     "mfu_59#0012 (а за кордон › II. Порядок відрядження в межах України › п. 5)"
+    ]
+   },
+   {
+    "id": "r12",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2024#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)",
+     "mfu_59#0012 (а за кордон › II. Порядок відрядження в межах України › п. 5)",
+     "mfu_59#0045 ( та за кордон › III. Порядок відрядження за кордон › п. 16.2)"
+    ]
+   },
+   {
+    "id": "r13",
+    "first_relevant_rank": 2,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#0006 (иклад Авто»: авансовий звіт › Ліміти › Який ліміт на готель?)",
+     "internal_nakaz_limity_kerivnykiv#0002 ( про ліміти витрат на відрядження для керівників › 2. Ліміти)",
+     "internal_polozhennia_2025#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)"
+    ]
+   },
+   {
+    "id": "r14",
+    "first_relevant_rank": null,
+    "covered@5": 0,
+    "covered@10": 0,
+    "n_relevant": 0,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#0006 (иклад Авто»: авансовий звіт › Ліміти › Який ліміт на готель?)",
+     "internal_polozhennia_2025#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)",
+     "mfu_59#0012 (а за кордон › II. Порядок відрядження в межах України › п. 5)"
+    ]
+   },
+   {
+    "id": "r15",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "zir_40961#0006 ( проїзних документів (їжа, чай, що входять › Повна відповідь)",
+     "zir_40961#0000 (роїзних документів (їжа, чай, що входять › Коротка відповідь)",
+     "zir_40961#0003 ( проїзних документів (їжа, чай, що входять › Повна відповідь)"
+    ]
+   },
+   {
+    "id": "r16",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#0005 ( авансовий звіт › Документи › Що робити, якщо чек загублено?)",
+     "mfu_59#0052 (ни та за кордон › III. Порядок відрядження за кордон › п. 18)",
+     "mfu_59#0050 (ни та за кордон › III. Порядок відрядження за кордон › п. 17)"
+    ]
+   }
+  ],
+  "structural/bm25": [
+   {
+    "id": "r01",
+    "first_relevant_rank": 7,
+    "covered@5": 0,
+    "covered@10": 1,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_40347#0000 ( якщо сума добових витрат, використаних  › Коротка відповідь)",
+     "zir_41033#0002 (що відряджена ФО протягом доби перебувала  › Повна відповідь)",
+     "zir_41033#0004 (що відряджена ФО протягом доби перебувала  › Повна відповідь)"
+    ]
+   },
+   {
+    "id": "r02",
+    "first_relevant_rank": 3,
+    "covered@5": 1,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "mfu_59#0012 (а за кордон › II. Порядок відрядження в межах України › п. 5)",
+     "zir_40961#0007 ( проїзних документів (їжа, чай, що входять › Повна відповідь)",
+     "zir_40109#0000 (податковуваного доходу платника податку? › Коротка відповідь)"
+    ]
+   },
+   {
+    "id": "r03",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 4,
+    "leaked": [],
+    "top3": [
+     "zir_43460#0003 (нізацій, що повністю або частково фінансую › Повна відповідь)",
+     "mfu_59#0050 (ни та за кордон › III. Порядок відрядження за кордон › п. 17)",
+     "mfu_59#0019 ( за кордон › II. Порядок відрядження в межах України › п. 11)"
+    ]
+   },
+   {
+    "id": "r04",
+    "first_relevant_rank": 2,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#0017 (а за кордон › II. Порядок відрядження в межах України › п. 9)",
+     "mfu_59#0009 (за кордон › II. Порядок відрядження в межах України › п. 1–3)",
+     "mfu_59#0001 ( в межах України та за кордон › I. Загальні положення › п. 1)"
+    ]
+   },
+   {
+    "id": "r05",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#0026 (їни та за кордон › III. Порядок відрядження за кордон › п. 4)",
+     "mfu_59#0017 (а за кордон › II. Порядок відрядження в межах України › п. 9)",
+     "mfu_59#0051 (ни та за кордон › III. Порядок відрядження за кордон › п. 17)"
+    ]
+   },
+   {
+    "id": "r06",
+    "first_relevant_rank": 2,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "mfu_59#0049 ( та за кордон › III. Порядок відрядження за кордон › п. 16.8)",
+     "mfu_59#0045 ( та за кордон › III. Порядок відрядження за кордон › п. 16.2)",
+     "mfu_59#0012 (а за кордон › II. Порядок відрядження в межах України › п. 5)"
+    ]
+   },
+   {
+    "id": "r07",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "rro_law_st3#0004 ( реєстраторів розрахункових операцій › Стаття 3. › п. 9)–12))",
+     "dps_ternopil_el_fisk_dokumenty#0001 ()",
+     "rro_law_st3#0001 (я реєстраторів розрахункових операцій › Стаття 3. › п. 3)–6))"
+    ]
+   },
+   {
+    "id": "r08",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 2,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_42752#0003 (нту, талон, жетон тощо)» фіскального касов › Повна відповідь)",
+     "zir_42752#0004 (нту, талон, жетон тощо)» фіскального касов › Повна відповідь)",
+     "zir_42752#0005 (нту, талон, жетон тощо)» фіскального касов › Повна відповідь)"
+    ]
+   },
+   {
+    "id": "r09",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "dps_kyiv_pamiatka_rozr_dokumenty#0001 ()",
+     "dps_ternopil_el_fisk_dokumenty#0001 ()",
+     "internal_polozhennia_2025#0003 ( про службові відрядження ТОВ «Приклад Авто» › 3. Звітування)"
+    ]
+   },
+   {
+    "id": "r10",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#0003 (ти › Чи приймається слип (квитанція термінала) замість чека?)",
+     "internal_perevirka_cheka#0002 (ірка чека перед прийняттям до авансового звіту › Порядок дій)",
+     "internal_perevirka_cheka#0001 ( перед прийняттям до авансового звіту › Що перевірити в чеку)"
+    ]
+   },
+   {
+    "id": "r11",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2025#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)",
+     "internal_faq_avansovyi_zvit#0006 (иклад Авто»: авансовий звіт › Ліміти › Який ліміт на готель?)",
+     "kmu_98_ed2013#0007 (а відрядження державних службовців, а також інших осі › п. 7)"
+    ]
+   },
+   {
+    "id": "r12",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2024#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)",
+     "kmu_98_ed2013#0007 (а відрядження державних службовців, а також інших осі › п. 7)",
+     "mfu_59#0011 (а за кордон › II. Порядок відрядження в межах України › п. 5)"
+    ]
+   },
+   {
+    "id": "r13",
+    "first_relevant_rank": 2,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2025#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)",
+     "internal_nakaz_limity_kerivnykiv#0002 ( про ліміти витрат на відрядження для керівників › 2. Ліміти)",
+     "internal_nakaz_limity_kerivnykiv#0001 (о ліміти витрат на відрядження для керівників › 1. Сфера дії)"
+    ]
+   },
+   {
+    "id": "r14",
+    "first_relevant_rank": null,
+    "covered@5": 0,
+    "covered@10": 0,
+    "n_relevant": 0,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2025#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)",
+     "internal_faq_avansovyi_zvit#0006 (иклад Авто»: авансовий звіт › Ліміти › Який ліміт на готель?)",
+     "internal_perevirka_cheka#0003 ( чека перед прийняттям до авансового звіту › Типові проблеми)"
+    ]
+   },
+   {
+    "id": "r15",
+    "first_relevant_rank": 3,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "zir_40961#0002 ( проїзних документів (їжа, чай, що входять › Повна відповідь)",
+     "internal_polozhennia_2025#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)",
+     "zir_40961#0007 ( проїзних документів (їжа, чай, що входять › Повна відповідь)"
+    ]
+   },
+   {
+    "id": "r16",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#0005 ( авансовий звіт › Документи › Що робити, якщо чек загублено?)",
+     "internal_perevirka_cheka#0002 (ірка чека перед прийняттям до авансового звіту › Порядок дій)",
+     "mfu_59#0035 (ни та за кордон › III. Порядок відрядження за кордон › п. 11)"
+    ]
+   }
+  ],
+  "structural/hybrid": [
+   {
+    "id": "r01",
+    "first_relevant_rank": 3,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_40347#0002 (О, якщо сума добових витрат, використаних  › Повна відповідь)",
+     "zir_41033#0002 (що відряджена ФО протягом доби перебувала  › Повна відповідь)",
+     "zir_41033#0000 ( відряджена ФО протягом доби перебувала  › Коротка відповідь)"
+    ]
+   },
+   {
+    "id": "r02",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_40109#0000 (податковуваного доходу платника податку? › Коротка відповідь)",
+     "zir_40109#0003 ( оподатковуваного доходу платника податку? › Повна відповідь)",
+     "zir_40109#0001 ( оподатковуваного доходу платника податку? › Повна відповідь)"
+    ]
+   },
+   {
+    "id": "r03",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 4,
+    "leaked": [],
+    "top3": [
+     "zir_43460#0003 (нізацій, що повністю або частково фінансую › Повна відповідь)",
+     "mfu_59#0050 (ни та за кордон › III. Порядок відрядження за кордон › п. 17)",
+     "mfu_59#0019 ( за кордон › II. Порядок відрядження в межах України › п. 11)"
+    ]
+   },
+   {
+    "id": "r04",
+    "first_relevant_rank": 2,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#0025 (и та за кордон › III. Порядок відрядження за кордон › п. 1–3)",
+     "mfu_59#0009 (за кордон › II. Порядок відрядження в межах України › п. 1–3)",
+     "mfu_59#0001 ( в межах України та за кордон › I. Загальні положення › п. 1)"
+    ]
+   },
+   {
+    "id": "r05",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#0026 (їни та за кордон › III. Порядок відрядження за кордон › п. 4)",
+     "mfu_59#0025 (и та за кордон › III. Порядок відрядження за кордон › п. 1–3)",
+     "mfu_59#0051 (ни та за кордон › III. Порядок відрядження за кордон › п. 17)"
+    ]
+   },
+   {
+    "id": "r06",
+    "first_relevant_rank": 2,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "mfu_59#0049 ( та за кордон › III. Порядок відрядження за кордон › п. 16.8)",
+     "mfu_59#0045 ( та за кордон › III. Порядок відрядження за кордон › п. 16.2)",
+     "mfu_59#0012 (а за кордон › II. Порядок відрядження в межах України › п. 5)"
+    ]
+   },
+   {
+    "id": "r07",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "dps_ternopil_el_fisk_dokumenty#0001 ()",
+     "rro_law_st3#0004 ( реєстраторів розрахункових операцій › Стаття 3. › п. 9)–12))",
+     "rro_law_st3#0001 (я реєстраторів розрахункових операцій › Стаття 3. › п. 3)–6))"
+    ]
+   },
+   {
+    "id": "r08",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_42752#0003 (нту, талон, жетон тощо)» фіскального касов › Повна відповідь)",
+     "zir_42752#0005 (нту, талон, жетон тощо)» фіскального касов › Повна відповідь)",
+     "zir_42752#0004 (нту, талон, жетон тощо)» фіскального касов › Повна відповідь)"
+    ]
+   },
+   {
+    "id": "r09",
+    "first_relevant_rank": 3,
+    "covered@5": 3,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#0004 (іт › Документи › Чи потрібно друкувати електронний чек ПРРО?)",
+     "internal_perevirka_cheka#0001 ( перед прийняттям до авансового звіту › Що перевірити в чеку)",
+     "zir_42677#0007 (024 № 601, повинен містити фіскальний чек? › Повна відповідь)"
+    ]
+   },
+   {
+    "id": "r10",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#0003 (ти › Чи приймається слип (квитанція термінала) замість чека?)",
+     "internal_perevirka_cheka#0002 (ірка чека перед прийняттям до авансового звіту › Порядок дій)",
+     "internal_perevirka_cheka#0001 ( перед прийняттям до авансового звіту › Що перевірити в чеку)"
+    ]
+   },
+   {
+    "id": "r11",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#0006 (иклад Авто»: авансовий звіт › Ліміти › Який ліміт на готель?)",
+     "internal_polozhennia_2025#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)",
+     "mfu_59#0045 ( та за кордон › III. Порядок відрядження за кордон › п. 16.2)"
+    ]
+   },
+   {
+    "id": "r12",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2024#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)",
+     "mfu_59#0045 ( та за кордон › III. Порядок відрядження за кордон › п. 16.2)",
+     "mfu_59#0028 (їни та за кордон › III. Порядок відрядження за кордон › п. 7)"
+    ]
+   },
+   {
+    "id": "r13",
+    "first_relevant_rank": 2,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2025#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)",
+     "internal_nakaz_limity_kerivnykiv#0002 ( про ліміти витрат на відрядження для керівників › 2. Ліміти)",
+     "internal_faq_avansovyi_zvit#0006 (иклад Авто»: авансовий звіт › Ліміти › Який ліміт на готель?)"
+    ]
+   },
+   {
+    "id": "r14",
+    "first_relevant_rank": null,
+    "covered@5": 0,
+    "covered@10": 0,
+    "n_relevant": 0,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#0006 (иклад Авто»: авансовий звіт › Ліміти › Який ліміт на готель?)",
+     "internal_polozhennia_2025#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)",
+     "mfu_59#0011 (а за кордон › II. Порядок відрядження в межах України › п. 5)"
+    ]
+   },
+   {
+    "id": "r15",
+    "first_relevant_rank": 2,
+    "covered@5": 1,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "zir_40961#0002 ( проїзних документів (їжа, чай, що входять › Повна відповідь)",
+     "zir_40961#0007 ( проїзних документів (їжа, чай, що входять › Повна відповідь)",
+     "zir_40961#0006 ( проїзних документів (їжа, чай, що входять › Повна відповідь)"
+    ]
+   },
+   {
+    "id": "r16",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#0005 ( авансовий звіт › Документи › Що робити, якщо чек загублено?)",
+     "mfu_59#0051 (ни та за кордон › III. Порядок відрядження за кордон › п. 17)",
+     "mfu_59#0035 (ни та за кордон › III. Порядок відрядження за кордон › п. 11)"
+    ]
+   }
+  ],
+  "structural/hybrid_rerank": [
+   {
+    "id": "r01",
+    "first_relevant_rank": 1,
+    "covered@5": 3,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_41033#0001 (що відряджена ФО протягом доби перебувала  › Повна відповідь)",
+     "pku_st170#0044 (иплати) та оподаткування окремих видів доходів › пп. 170.9.1)",
+     "zir_40109#0001 ( оподатковуваного доходу платника податку? › Повна відповідь)"
+    ]
+   },
+   {
+    "id": "r02",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_40109#0001 ( оподатковуваного доходу платника податку? › Повна відповідь)",
+     "zir_40109#0000 (податковуваного доходу платника податку? › Коротка відповідь)",
+     "zir_40109#0002 ( оподатковуваного доходу платника податку? › Повна відповідь)"
+    ]
+   },
+   {
+    "id": "r03",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 3,
+    "n_relevant": 4,
+    "leaked": [],
+    "top3": [
+     "zir_43460#0003 (нізацій, що повністю або частково фінансую › Повна відповідь)",
+     "mfu_59#0050 (ни та за кордон › III. Порядок відрядження за кордон › п. 17)",
+     "mfu_59#0019 ( за кордон › II. Порядок відрядження в межах України › п. 11)"
+    ]
+   },
+   {
+    "id": "r04",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#0009 (за кордон › II. Порядок відрядження в межах України › п. 1–3)",
+     "mfu_59#0026 (їни та за кордон › III. Порядок відрядження за кордон › п. 4)",
+     "mfu_59#0025 (и та за кордон › III. Порядок відрядження за кордон › п. 1–3)"
+    ]
+   },
+   {
+    "id": "r05",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#0026 (їни та за кордон › III. Порядок відрядження за кордон › п. 4)",
+     "mfu_59#0025 (и та за кордон › III. Порядок відрядження за кордон › п. 1–3)",
+     "mfu_59#0009 (за кордон › II. Порядок відрядження в межах України › п. 1–3)"
+    ]
+   },
+   {
+    "id": "r06",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "mfu_59#0045 ( та за кордон › III. Порядок відрядження за кордон › п. 16.2)",
+     "mfu_59#0049 ( та за кордон › III. Порядок відрядження за кордон › п. 16.8)",
+     "mfu_59#0012 (а за кордон › II. Порядок відрядження в межах України › п. 5)"
+    ]
+   },
+   {
+    "id": "r07",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "rro_law_st3#0004 ( реєстраторів розрахункових операцій › Стаття 3. › п. 9)–12))",
+     "dps_ternopil_el_fisk_dokumenty#0001 ()",
+     "rro_law_st3#0001 (я реєстраторів розрахункових операцій › Стаття 3. › п. 3)–6))"
+    ]
+   },
+   {
+    "id": "r08",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_42752#0005 (нту, талон, жетон тощо)» фіскального касов › Повна відповідь)",
+     "zir_42752#0001 (нту, талон, жетон тощо)» фіскального касов › Повна відповідь)",
+     "zir_42752#0003 (нту, талон, жетон тощо)» фіскального касов › Повна відповідь)"
+    ]
+   },
+   {
+    "id": "r09",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_42677#0007 (024 № 601, повинен містити фіскальний чек? › Повна відповідь)",
+     "mfu_601_zminy_polozhennia#0010 (п. 2)",
+     "internal_polozhennia_2025#0003 ( про службові відрядження ТОВ «Приклад Авто» › 3. Звітування)"
+    ]
+   },
+   {
+    "id": "r10",
+    "first_relevant_rank": 1,
+    "covered@5": 3,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#0003 (ти › Чи приймається слип (квитанція термінала) замість чека?)",
+     "internal_perevirka_cheka#0002 (ірка чека перед прийняттям до авансового звіту › Порядок дій)",
+     "internal_polozhennia_2025#0004 (ження ТОВ «Приклад Авто» › 4. Витрати, що не відшкодовуються)"
+    ]
+   },
+   {
+    "id": "r11",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2025#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)",
+     "internal_faq_avansovyi_zvit#0006 (иклад Авто»: авансовий звіт › Ліміти › Який ліміт на готель?)",
+     "mfu_59#0012 (а за кордон › II. Порядок відрядження в межах України › п. 5)"
+    ]
+   },
+   {
+    "id": "r12",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2024#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)",
+     "mfu_59#0012 (а за кордон › II. Порядок відрядження в межах України › п. 5)",
+     "mfu_59#0011 (а за кордон › II. Порядок відрядження в межах України › п. 5)"
+    ]
+   },
+   {
+    "id": "r13",
+    "first_relevant_rank": 3,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#0006 (иклад Авто»: авансовий звіт › Ліміти › Який ліміт на готель?)",
+     "internal_polozhennia_2025#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)",
+     "internal_nakaz_limity_kerivnykiv#0002 ( про ліміти витрат на відрядження для керівників › 2. Ліміти)"
+    ]
+   },
+   {
+    "id": "r14",
+    "first_relevant_rank": null,
+    "covered@5": 0,
+    "covered@10": 0,
+    "n_relevant": 0,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#0006 (иклад Авто»: авансовий звіт › Ліміти › Який ліміт на готель?)",
+     "internal_polozhennia_2025#0002 (о службові відрядження ТОВ «Приклад Авто» › 2. Ліміти витрат)",
+     "mfu_59#0011 (а за кордон › II. Порядок відрядження в межах України › п. 5)"
+    ]
+   },
+   {
+    "id": "r15",
+    "first_relevant_rank": 2,
+    "covered@5": 1,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "zir_40961#0002 ( проїзних документів (їжа, чай, що входять › Повна відповідь)",
+     "zir_40961#0006 ( проїзних документів (їжа, чай, що входять › Повна відповідь)",
+     "zir_40961#0000 (роїзних документів (їжа, чай, що входять › Коротка відповідь)"
+    ]
+   },
+   {
+    "id": "r16",
+    "first_relevant_rank": 9,
+    "covered@5": 0,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_perevirka_cheka#0002 (ірка чека перед прийняттям до авансового звіту › Порядок дій)",
+     "mfu_59#0050 (ни та за кордон › III. Порядок відрядження за кордон › п. 17)",
+     "mfu_59#0019 ( за кордон › II. Порядок відрядження в межах України › п. 11)"
+    ]
+   }
+  ],
+  "fixed/dense": [
+   {
+    "id": "r01",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_41033#f0000 ()",
+     "zir_40109#f0002 ()",
+     "zir_40109#f0000 ()"
+    ]
+   },
+   {
+    "id": "r02",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_40109#f0000 ()",
+     "zir_40109#f0002 ()",
+     "zir_40347#f0001 ()"
+    ]
+   },
+   {
+    "id": "r03",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 2,
+    "n_relevant": 4,
+    "leaked": [],
+    "top3": [
+     "mfu_841#f0003 ()",
+     "zir_43460#f0003 ()",
+     "mfu_59#f0016 ()"
+    ]
+   },
+   {
+    "id": "r04",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0008 ()",
+     "mfu_59#f0021 ()",
+     "mfu_59#f0020 ()"
+    ]
+   },
+   {
+    "id": "r05",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0020 ()",
+     "mfu_59#f0022 ()",
+     "mfu_59#f0021 ()"
+    ]
+   },
+   {
+    "id": "r06",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0038 ()",
+     "zir_41033#f0004 ()",
+     "zir_41033#f0005 ()"
+    ]
+   },
+   {
+    "id": "r07",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "dps_ternopil_el_fisk_dokumenty#f0001 ()",
+     "rro_law_st3#f0004 ()",
+     "mfu_88#f0014 ()"
+    ]
+   },
+   {
+    "id": "r08",
+    "first_relevant_rank": 2,
+    "covered@5": 1,
+    "covered@10": 2,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_42877#f0000 ()",
+     "zir_42752#f0000 ()",
+     "zir_42752#f0004 ()"
+    ]
+   },
+   {
+    "id": "r09",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "mfu_601_zminy_polozhennia#f0010 ()",
+     "zir_42677#f0006 ()",
+     "zir_43269#f0001 ()"
+    ]
+   },
+   {
+    "id": "r10",
+    "first_relevant_rank": 1,
+    "covered@5": 3,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#f0000 ()",
+     "internal_polozhennia_2025#f0001 ()",
+     "internal_perevirka_cheka#f0000 ()"
+    ]
+   },
+   {
+    "id": "r11",
+    "first_relevant_rank": 2,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0011 ()",
+     "internal_faq_avansovyi_zvit#f0001 ()",
+     "kmu_98_ed2013#f0012 ()"
+    ]
+   },
+   {
+    "id": "r12",
+    "first_relevant_rank": null,
+    "covered@5": 0,
+    "covered@10": 0,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0011 ()",
+     "kmu_98_ed2013#f0012 ()",
+     "mfu_59#f0023 ()"
+    ]
+   },
+   {
+    "id": "r13",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_nakaz_limity_kerivnykiv#f0000 ()",
+     "internal_faq_avansovyi_zvit#f0001 ()",
+     "mfu_59#f0011 ()"
+    ]
+   },
+   {
+    "id": "r14",
+    "first_relevant_rank": null,
+    "covered@5": 0,
+    "covered@10": 0,
+    "n_relevant": 0,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#f0001 ()",
+     "mfu_59#f0011 ()",
+     "mfu_59#f0023 ()"
+    ]
+   },
+   {
+    "id": "r15",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "zir_40961#f0000 ()",
+     "zir_40961#f0006 ()",
+     "zir_40961#f0007 ()"
+    ]
+   },
+   {
+    "id": "r16",
+    "first_relevant_rank": null,
+    "covered@5": 0,
+    "covered@10": 0,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0016 ()",
+     "mfu_59#f0042 ()",
+     "zir_41235#f0000 ()"
+    ]
+   }
+  ],
+  "fixed/bm25": [
+   {
+    "id": "r01",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 2,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_41033#f0000 ()",
+     "zir_40347#f0000 ()",
+     "zir_40287#f0004 ()"
+    ]
+   },
+   {
+    "id": "r02",
+    "first_relevant_rank": 4,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_40961#f0007 ()",
+     "zir_40961#f0000 ()",
+     "zir_40347#f0001 ()"
+    ]
+   },
+   {
+    "id": "r03",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 4,
+    "leaked": [],
+    "top3": [
+     "zir_43460#f0002 ()",
+     "mfu_59#f0015 ()",
+     "zir_43460#f0003 ()"
+    ]
+   },
+   {
+    "id": "r04",
+    "first_relevant_rank": 2,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0001 ()",
+     "mfu_59#f0008 ()",
+     "mfu_59#f0021 ()"
+    ]
+   },
+   {
+    "id": "r05",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0021 ()",
+     "mfu_59#f0014 ()",
+     "mfu_59#f0020 ()"
+    ]
+   },
+   {
+    "id": "r06",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0037 ()",
+     "mfu_59#f0041 ()",
+     "mfu_59#f0010 ()"
+    ]
+   },
+   {
+    "id": "r07",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "dps_ternopil_el_fisk_dokumenty#f0001 ()",
+     "rro_law_st3#f0004 ()",
+     "dps_ternopil_el_fisk_dokumenty#f0000 ()"
+    ]
+   },
+   {
+    "id": "r08",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 2,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_42752#f0003 ()",
+     "zir_42752#f0004 ()",
+     "zir_42752#f0000 ()"
+    ]
+   },
+   {
+    "id": "r09",
+    "first_relevant_rank": 2,
+    "covered@5": 2,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "dps_ternopil_el_fisk_dokumenty#f0001 ()",
+     "dps_kyiv_pamiatka_rozr_dokumenty#f0001 ()",
+     "internal_polozhennia_2025#f0001 ()"
+    ]
+   },
+   {
+    "id": "r10",
+    "first_relevant_rank": 1,
+    "covered@5": 3,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#f0000 ()",
+     "internal_perevirka_cheka#f0000 ()",
+     "internal_polozhennia_2025#f0001 ()"
+    ]
+   },
+   {
+    "id": "r11",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2025#f0000 ()",
+     "internal_faq_avansovyi_zvit#f0000 ()",
+     "internal_faq_avansovyi_zvit#f0001 ()"
+    ]
+   },
+   {
+    "id": "r12",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2024#f0000 ()",
+     "mfu_59#f0023 ()",
+     "kmu_98_ed2013#f0006 ()"
+    ]
+   },
+   {
+    "id": "r13",
+    "first_relevant_rank": 2,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2025#f0000 ()",
+     "internal_nakaz_limity_kerivnykiv#f0000 ()",
+     "internal_faq_avansovyi_zvit#f0000 ()"
+    ]
+   },
+   {
+    "id": "r14",
+    "first_relevant_rank": null,
+    "covered@5": 0,
+    "covered@10": 0,
+    "n_relevant": 0,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2025#f0000 ()",
+     "internal_faq_avansovyi_zvit#f0000 ()",
+     "internal_perevirka_cheka#f0001 ()"
+    ]
+   },
+   {
+    "id": "r15",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "zir_40961#f0002 ()",
+     "mfu_59#f0027 ()",
+     "internal_polozhennia_2025#f0000 ()"
+    ]
+   },
+   {
+    "id": "r16",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#f0000 ()",
+     "internal_perevirka_cheka#f0001 ()",
+     "internal_perevirka_cheka#f0000 ()"
+    ]
+   }
+  ],
+  "fixed/hybrid": [
+   {
+    "id": "r01",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_41033#f0000 ()",
+     "zir_40109#f0002 ()",
+     "zir_40109#f0000 ()"
+    ]
+   },
+   {
+    "id": "r02",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_40109#f0000 ()",
+     "zir_40347#f0001 ()",
+     "zir_40109#f0002 ()"
+    ]
+   },
+   {
+    "id": "r03",
+    "first_relevant_rank": 2,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 4,
+    "leaked": [],
+    "top3": [
+     "zir_43460#f0003 ()",
+     "zir_43460#f0002 ()",
+     "mfu_59#f0016 ()"
+    ]
+   },
+   {
+    "id": "r04",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0008 ()",
+     "mfu_59#f0001 ()",
+     "mfu_59#f0021 ()"
+    ]
+   },
+   {
+    "id": "r05",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0020 ()",
+     "mfu_59#f0021 ()",
+     "mfu_59#f0007 ()"
+    ]
+   },
+   {
+    "id": "r06",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0038 ()",
+     "mfu_59#f0037 ()",
+     "mfu_59#f0041 ()"
+    ]
+   },
+   {
+    "id": "r07",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "dps_ternopil_el_fisk_dokumenty#f0001 ()",
+     "rro_law_st3#f0004 ()",
+     "rro_law_st3#f0001 ()"
+    ]
+   },
+   {
+    "id": "r08",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 2,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_42752#f0000 ()",
+     "zir_42752#f0004 ()",
+     "zir_42877#f0000 ()"
+    ]
+   },
+   {
+    "id": "r09",
+    "first_relevant_rank": 1,
+    "covered@5": 3,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "mfu_601_zminy_polozhennia#f0010 ()",
+     "zir_42677#f0006 ()",
+     "mfu_601_zminy_polozhennia#f0028 ()"
+    ]
+   },
+   {
+    "id": "r10",
+    "first_relevant_rank": 1,
+    "covered@5": 3,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#f0000 ()",
+     "internal_polozhennia_2025#f0001 ()",
+     "internal_perevirka_cheka#f0000 ()"
+    ]
+   },
+   {
+    "id": "r11",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#f0001 ()",
+     "mfu_59#f0023 ()",
+     "internal_polozhennia_2025#f0000 ()"
+    ]
+   },
+   {
+    "id": "r12",
+    "first_relevant_rank": 3,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0023 ()",
+     "mfu_59#f0037 ()",
+     "internal_polozhennia_2024#f0000 ()"
+    ]
+   },
+   {
+    "id": "r13",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_nakaz_limity_kerivnykiv#f0000 ()",
+     "internal_polozhennia_2025#f0000 ()",
+     "internal_faq_avansovyi_zvit#f0001 ()"
+    ]
+   },
+   {
+    "id": "r14",
+    "first_relevant_rank": null,
+    "covered@5": 0,
+    "covered@10": 0,
+    "n_relevant": 0,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#f0001 ()",
+     "internal_polozhennia_2025#f0000 ()",
+     "mfu_59#f0023 ()"
+    ]
+   },
+   {
+    "id": "r15",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "zir_40961#f0000 ()",
+     "zir_40961#f0002 ()",
+     "zir_40961#f0007 ()"
+    ]
+   },
+   {
+    "id": "r16",
+    "first_relevant_rank": null,
+    "covered@5": 0,
+    "covered@10": 0,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0042 ()",
+     "internal_perevirka_cheka#f0001 ()",
+     "mfu_59#f0043 ()"
+    ]
+   }
+  ],
+  "fixed/hybrid_rerank": [
+   {
+    "id": "r01",
+    "first_relevant_rank": 3,
+    "covered@5": 2,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_40109#f0002 ()",
+     "zir_41033#f0002 ()",
+     "zir_40109#f0000 ()"
+    ]
+   },
+   {
+    "id": "r02",
+    "first_relevant_rank": 2,
+    "covered@5": 2,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_40109#f0002 ()",
+     "zir_40109#f0000 ()",
+     "zir_40109#f0001 ()"
+    ]
+   },
+   {
+    "id": "r03",
+    "first_relevant_rank": 2,
+    "covered@5": 3,
+    "covered@10": 3,
+    "n_relevant": 4,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0042 ()",
+     "zir_43460#f0002 ()",
+     "mfu_59#f0016 ()"
+    ]
+   },
+   {
+    "id": "r04",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0008 ()",
+     "mfu_59#f0021 ()",
+     "mfu_59#f0020 ()"
+    ]
+   },
+   {
+    "id": "r05",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0021 ()",
+     "mfu_59#f0008 ()",
+     "mfu_59#f0020 ()"
+    ]
+   },
+   {
+    "id": "r06",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "mfu_59#f0037 ()",
+     "mfu_59#f0041 ()",
+     "mfu_59#f0010 ()"
+    ]
+   },
+   {
+    "id": "r07",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "rro_law_st3#f0004 ()",
+     "dps_ternopil_el_fisk_dokumenty#f0000 ()",
+     "dps_ternopil_el_fisk_dokumenty#f0001 ()"
+    ]
+   },
+   {
+    "id": "r08",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 2,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_42752#f0000 ()",
+     "zir_42752#f0002 ()",
+     "zir_42752#f0004 ()"
+    ]
+   },
+   {
+    "id": "r09",
+    "first_relevant_rank": 1,
+    "covered@5": 3,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "zir_42677#f0006 ()",
+     "mfu_601_zminy_polozhennia#f0010 ()",
+     "zir_43269#f0001 ()"
+    ]
+   },
+   {
+    "id": "r10",
+    "first_relevant_rank": 1,
+    "covered@5": 3,
+    "covered@10": 3,
+    "n_relevant": 3,
+    "leaked": [],
+    "top3": [
+     "internal_faq_avansovyi_zvit#f0000 ()",
+     "internal_perevirka_cheka#f0000 ()",
+     "internal_polozhennia_2025#f0001 ()"
+    ]
+   },
+   {
+    "id": "r11",
+    "first_relevant_rank": 1,
+    "covered@5": 2,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2025#f0000 ()",
+     "internal_faq_avansovyi_zvit#f0000 ()",
+     "internal_faq_avansovyi_zvit#f0001 ()"
+    ]
+   },
+   {
+    "id": "r12",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2024#f0000 ()",
+     "mfu_59#f0024 ()",
+     "mfu_59#f0011 ()"
+    ]
+   },
+   {
+    "id": "r13",
+    "first_relevant_rank": 3,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2025#f0000 ()",
+     "internal_faq_avansovyi_zvit#f0001 ()",
+     "internal_nakaz_limity_kerivnykiv#f0000 ()"
+    ]
+   },
+   {
+    "id": "r14",
+    "first_relevant_rank": null,
+    "covered@5": 0,
+    "covered@10": 0,
+    "n_relevant": 0,
+    "leaked": [],
+    "top3": [
+     "internal_polozhennia_2025#f0000 ()",
+     "internal_faq_avansovyi_zvit#f0001 ()",
+     "internal_faq_avansovyi_zvit#f0000 ()"
+    ]
+   },
+   {
+    "id": "r15",
+    "first_relevant_rank": 1,
+    "covered@5": 1,
+    "covered@10": 2,
+    "n_relevant": 2,
+    "leaked": [],
+    "top3": [
+     "zir_40961#f0000 ()",
+     "zir_40961#f0007 ()",
+     "zir_40961#f0006 ()"
+    ]
+   },
+   {
+    "id": "r16",
+    "first_relevant_rank": 2,
+    "covered@5": 1,
+    "covered@10": 1,
+    "n_relevant": 1,
+    "leaked": [],
+    "top3": [
+     "internal_perevirka_cheka#f0001 ()",
+     "internal_faq_avansovyi_zvit#f0000 ()",
+     "mfu_59#f0042 ()"
+    ]
+   }
+  ]
+ }
+}

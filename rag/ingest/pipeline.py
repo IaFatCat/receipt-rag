@@ -31,6 +31,8 @@ _HERE = Path(__file__).resolve().parent
 # The extraction cache is valid only for the same file bytes AND the same extract/normalize code:
 # editing a cleaning rule invalidates the cache automatically instead of silently serving stale text.
 EXTRACT_CODE = hashlib.sha256(b"".join((_HERE / f).read_bytes() for f in ("extract.py", "normalize.py"))).hexdigest()[:12]
+# dataset_version also covers the chunker: different chunking rules = a different dataset, even from the same files
+CHUNK_CODE = hashlib.sha256((_HERE / "chunking.py").read_bytes()).hexdigest()[:12]
 
 
 @dataclass
@@ -202,7 +204,14 @@ def build_chunks(docs: list[Doc], now: str, audit: Audit) -> tuple[list[dict], l
             continue
         legal = d.src.doc_type in LEGAL_TYPES
         all_units += unit_texts(d.text, legal)
-        fixed += chunk_fixed(d.text)
+        # the baseline gets the same document metadata: retrieval is compared under the same filters
+        for j, c in enumerate(chunk_fixed(d.text)):
+            fixed.append({**c, "chunk_id": f"{d.src.id}#f{j:04d}", "doc_id": d.src.id, "title": d.src.title,
+                          "source": d.src.file, "doc_type": d.src.doc_type, "section": "",
+                          "context_header": d.src.title, "access": d.src.access,
+                          "valid_from": str(d.valid_from) if d.valid_from else None,
+                          "valid_to": str(d.valid_to) if d.valid_to else None, "is_current": d.is_current,
+                          "chunk_index": j, "strategy": "fixed"})
         kept = 0
         for i, c in enumerate(chunk_structural(d.text, legal=legal)):
             h = sha256(c["text"])[:16]
@@ -242,14 +251,12 @@ def build_chunks(docs: list[Doc], now: str, audit: Audit) -> tuple[list[dict], l
             })
             kept += 1
         audit("chunked", d.src.id, chunks=kept)
-    for i, c in enumerate(fixed):
-        c.update({"chunk_id": f"fixed#{i:05d}", "strategy": "fixed"})
     stats = {"structural": chunk_stats(structural, all_units), "fixed": chunk_stats(fixed, all_units)}
     return structural, fixed, stats
 
 
 def dataset_version(docs: list[Doc]) -> str:
-    payload = {"pipeline": PIPELINE_VERSION, "extract_code": EXTRACT_CODE, "tokenizer": TOKENIZER,
+    payload = {"pipeline": PIPELINE_VERSION, "extract_code": EXTRACT_CODE, "chunk_code": CHUNK_CODE, "tokenizer": TOKENIZER,
                "chunking": [CHUNK_TOKENS, FIXED_TOKENS, FIXED_OVERLAP, NEAR_DUP_JACCARD],
                "sources_yaml": sha256(SOURCES.read_bytes()),
                "files": sorted((d.src.file, d.raw_hash) for d in docs)}
