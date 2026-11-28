@@ -5,6 +5,7 @@ documents:
      url: "https://kodeksy.com.ua/print/kmu98.htm", work: kmu_98, is_current: false}
   - {id: pku_st170, title: "ПКУ, ст. 170", file: law/pku_170.html, doc_type: law, url: "https://kodeksy.com.ua/print/pku170.htm"}
   - {id: mfu_59, title: "Інструкція № 59", file: law/mfu_59.html, doc_type: order, url: "https://kodeksy.com.ua/print/mfu59.htm"}
+  - {id: rro_st3, title: "Закон про РРО, ст. 3", file: law/rro_st3.html, doc_type: law, url: "https://kodeksy.com.ua/print/rro3.htm"}
   - {id: zir_1, title: "ZIR 1", file: zir/zir_1.html, doc_type: clarification, url: "https://zir.tax.gov.ua/view?id=1", valid_from: 2024-01-10}
   - {id: zir_2, title: "ZIR 2", file: zir/zir_2.html, doc_type: clarification, url: "https://zir.tax.gov.ua/view?id=2", valid_from: 2025-02-01}
   - {id: zir_3, title: "ZIR 3", file: zir/zir_3.html, doc_type: clarification, url: "https://zir.tax.gov.ua/view?id=3"}

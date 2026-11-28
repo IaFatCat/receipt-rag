@@ -13,6 +13,7 @@
 #
 # Публічні документи: kodeksy.com.ua (копії НПА, у т.ч. збережені редакції), ZIR ДПС, mof.gov.ua, tax.gov.ua.
 # zakon.rada.gov.ua не використовуємо: блокує запити з серверних IP (403).
+# mof.gov.ua і *.tax.gov.ua віддають 403 скриптам: ці PDF зберігаються вручну з браузера (fetch підкаже шлях).
 
 defaults:
   access: [all]
@@ -71,30 +72,23 @@ documents:
     doc_type: order
     work: mfu_841
 
-  - id: mfu_13
-    title: "Наказ МФУ № 13 від 21.01.2016 «Положення про форму та зміст розрахункових документів»"
-    url: https://kodeksy.com.ua/print/norm_akt/source-МФУ/type-Наказ/13-21.01.2016.htm   # адреса за шаблоном kodeksy
-    file: order/mfu_13_rozrakhunkovi_dokumenty.html
-    doc_type: order
-    work: mfu_13
-
   - id: mfu_88
     title: "Наказ МФУ № 88 від 24.05.1995 «Положення про документальне забезпечення записів у бухгалтерському обліку»"
-    url: https://kodeksy.com.ua/print/norm_akt/source-МФУ/type-Наказ/88-24.05.1995.htm   # адреса за шаблоном kodeksy
+    url: https://kodeksy.com.ua/print/norm_akt/source-МФУ/type-Наказ/88-24.05.1995.htm
     file: order/mfu_88_pervynni_dokumenty.html
     doc_type: order
     work: mfu_88
 
   - id: kzpp_st121
     title: "Кодекс законів про працю України, ст. 121. Гарантії і компенсації при службових відрядженнях"
-    url: https://kodeksy.com.ua/print/kodeks_zakoniv_pro_pratsyu_ukraini/statja-121.htm   # адреса за шаблоном kodeksy
+    url: https://kodeksy.com.ua/print/kodeks_zakoniv_pro_pratsyu_ukraini/statja-121.htm
     file: law/kzpp_st121.html
     doc_type: law
     work: kzpp_st121
 
   - id: buh_law_st9
     title: "Закон «Про бухгалтерський облік та фінансову звітність в Україні», ст. 9. Первинні облікові документи"
-    url: https://kodeksy.com.ua/print/pro_buhgalterskij_oblik_ta_finansovu_zvitnist_v_ukraini/statja-9.htm   # адреса за шаблоном kodeksy
+    url: https://kodeksy.com.ua/print/pro_buhgalters_kij_oblik_ta_finansovu_zvitnist/statja-9.htm
     file: law/buh_law_st9.html
     doc_type: law
     work: buh_law_st9
@@ -107,6 +101,14 @@ documents:
     doc_type: order
     work: mfu_601
     valid_from: 2025-03-01        # нові форми фіскальних чеків застосовуються з 01.03.2025
+
+  - id: mfu_601_zminy_polozhennia
+    title: "Зміни до Положення про форму та зміст розрахункових документів/електронних розрахункових документів (затверджені наказом МФУ № 601)"
+    url: "https://www.mof.gov.ua/storage/files/2_%D0%97%D0%BC%D1%96%D0%BD%D0%B8_.pdf"
+    file: pdf/mfu_601_zminy_polozhennia.pdf
+    doc_type: order
+    work: mfu_601_zminy_polozhennia
+    valid_from: 2025-03-01
 
   - id: dps_kyiv_pamiatka_rozr_dokumenty
     title: "ГУ ДПС у м. Києві. Пам'ятка «Зміни до розрахункових документів»"

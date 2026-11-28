@@ -25,9 +25,10 @@ def out(tmp_path_factory) -> dict:
     data = tmp_path_factory.mktemp("data")
     shutil.copytree(FIXTURE / "raw", data / "raw")
     shutil.copy(FIXTURE / "sources.yaml", data / "sources.yaml")
-    env = {**os.environ, "RAG_DATA_DIR": str(data)}
-    subprocess.run([sys.executable, str(ROOT / "main.py"), "ingest"], check=True, env=env, cwd=ROOT,
-                   capture_output=True)
+    env = {**os.environ, "RAG_DATA_DIR": str(data), "PYTHONIOENCODING": "utf-8"}
+    proc = subprocess.run([sys.executable, str(ROOT / "main.py"), "ingest"], env=env, cwd=ROOT,
+                          capture_output=True, text=True, encoding="utf-8", errors="replace")
+    assert proc.returncode == 0, f"main.py ingest failed:\n{proc.stderr[-3000:]}"
     processed = data / "processed"
     chunks = [json.loads(l) for l in (processed / "chunks.jsonl").read_text(encoding="utf-8").splitlines()]
     report = json.loads((processed / "chunking_report.json").read_text(encoding="utf-8"))
@@ -61,6 +62,20 @@ def test_pdf_headers_page_numbers_and_hyphenation(out):
     assert "Головне управління ДПС — для платників податків" not in pdf
     assert "Сторінка 1 з 2" not in pdf
     assert "затверджені наказом Мінфіну" in pdf
+
+
+def test_zir_question_kept_as_section_and_labels_structured(out):
+    chunks = by_doc(out, "zir_2")
+    assert all(c["section"].startswith("Який розмір добових не включається до доходу?") for c in chunks)
+    assert any(c["section"].endswith("Коротка відповідь") for c in chunks)
+    assert any(c["section"].endswith("Повна відповідь") for c in chunks)
+    assert "Детальніше в повній відповіді" not in out["text"]
+    assert "Повернутися назад" not in out["text"]
+
+
+def test_heading_with_br_becomes_nested_path(out):
+    path = by_doc(out, "pku_st170")[0]["section_path"]
+    assert path[:2] == ["Податковий кодекс України", "Стаття 170. Особливості оподаткування окремих видів доходів"]
 
 
 def test_missing_file_is_reported_not_fatal(out):
@@ -100,6 +115,32 @@ def test_legal_point_keeps_its_subpoints(out):
     chunk = next(c for c in by_doc(out, "pku_st170") if "170.9.1." in c["text"])
     assert "а) добові витрати" in chunk["text"] and "б) не більше 80 євро" in chunk["text"]
     assert "пп. 170.9.1" in chunk["points"]
+
+
+def test_enumeration_without_markers_stays_with_its_lead_in(out):
+    chunk = next(c for c in by_doc(out, "pku_st170") if "170.9.3." in c["text"])
+    assert "до країн, в'їзд до яких здійснюється за наявності візи" in chunk["text"]
+    assert not any(c["text"][:1].islower() for c in out["chunks"])
+
+
+def test_heading_continuation_line_joins_heading():
+    from rag.ingest.chunking import parse_sections
+    secs = parse_sections("Додаток 1\nдо постанови Кабінету Міністрів України\nСУМИ витрат на відрядження")
+    assert secs[0].path == ["Додаток 1 до постанови Кабінету Міністрів України"]
+
+
+def test_paren_points_in_rro_law(out):
+    points = [p for c in by_doc(out, "rro_st3") for p in c["points"]]
+    assert points == ["п. 1)", "п. 2)", "п. 3)"]
+
+
+def test_oversized_point_continuations_repeat_lead_in():
+    from rag.ingest.chunking import Unit, n_tokens, split_unit
+    lead = "170.2.2. До доходу включаються суми, отримані у разі:"
+    items = [f"операції номер {i} з інвестиційним активом, що належав платнику податку;" for i in range(60)]
+    parts = split_unit(Unit("point", [lead, *items], "пп. 170.2.2"), 120)
+    assert len(parts) > 1 and all(n_tokens(p) <= 120 for p in parts)
+    assert all(p.startswith("170.2.2.") for p in parts)
 
 
 def test_tables_stay_whole_with_header(out):

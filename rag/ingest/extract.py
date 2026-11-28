@@ -54,6 +54,18 @@ INLINE = {"a", "abbr", "b", "bdi", "bdo", "cite", "code", "em", "font", "i", "kb
 BLOCK_TEXT = {"p", "pre", "blockquote", "dd", "dt", "figcaption", "address", "center"}
 DOMINANT_SHARE = 0.8        # descend into a child that holds >= 80% of the text: strips page chrome
 
+# Site adapters: where the content is and how its labels map to structure. Generic heuristics
+# (main_content) fail on pages where the content is split into sibling blocks: on ZIR the question
+# and the answer are two <fieldset>s, and "descend into the biggest block" kept only the answer.
+SITE_RULES: dict[str, dict] = {
+    "zir.tax.gov.ua": {
+        "root": "#bz_hide_window_content",
+        "title": "fieldset.ques",                     # the question becomes the document heading
+        "labels": {"Коротка:": "## Коротка відповідь", "Повна:": "## Повна відповідь"},
+        "drop_lines": {"Детальніше в повній відповіді."},
+    },
+}
+
 
 def _attr_text(el: Tag) -> str:
     return " ".join([el.get("id") or "", *(el.get("class") or [])])
@@ -90,7 +102,8 @@ def _table_rows(table: Tag) -> list[str]:
     return rows
 
 
-def extract_html(path: Path) -> ExtractResult:
+def extract_html(path: Path, host: str = "") -> ExtractResult:
+    rule = SITE_RULES.get(host, {})
     soup = BeautifulSoup(decode_bytes(path.read_bytes()), "html.parser")
     title = soup.title.get_text(" ", strip=True) if soup.title else ""
     for c in soup.find_all(string=lambda s: isinstance(s, Comment)):
@@ -100,7 +113,16 @@ def extract_html(path: Path) -> ExtractResult:
     for el in soup.find_all(True):
         if el.parent is not None and el.name not in ("html", "body", "main", "article") and BOILERPLATE_ATTR.search(_attr_text(el)):
             el.decompose()
-    root = main_content(soup)
+    root = (soup.select_one(rule["root"]) if rule.get("root") else None) or main_content(soup)
+    if rule.get("title") and (q := root.select_one(rule["title"])) is not None:
+        for legend in q.find_all("legend"):
+            legend.decompose()
+        heading = soup.new_tag("h1")
+        heading.string = re.sub(r"\s+", " ", q.get_text(" ")).strip()
+        q.replace_with(heading)
+        title = heading.string or title
+    for legend in root.find_all("legend"):          # «Питання» / «Відповідь» captions
+        legend.decompose()
 
     blocks: list[tuple[str, str]] = []      # (kind, text): kind decides the separator
     buf: list[str] = []                     # inline text collected until the next block boundary
@@ -126,8 +148,11 @@ def extract_html(path: Path) -> ExtractResult:
                 walk(el)
             elif re.fullmatch(r"h[1-6]", name):
                 flush()
-                if text := re.sub(r"\s+", " ", el.get_text(" ")).strip():
-                    blocks.append(("h", "#" * int(name[1]) + " " + text))
+                for br in el.find_all("br"):        # kodeksy: <h1>Кодекс<br/>Стаття 170. ...</h1>
+                    br.replace_with("\n")
+                lines = [re.sub(r"\s+", " ", ln).strip() for ln in el.get_text().split("\n")]
+                for depth, text in enumerate(t for t in lines if t):
+                    blocks.append(("h", "#" * min(int(name[1]) + depth, 6) + " " + text))
             elif name == "li":
                 flush()
                 if text := re.sub(r"\s+", " ", el.get_text(" ")).strip():
@@ -146,6 +171,8 @@ def extract_html(path: Path) -> ExtractResult:
 
     walk(root)
     flush()
+    labels, drop = rule.get("labels", {}), rule.get("drop_lines", set())
+    blocks = [("h", labels[t]) if t in labels else (k, t) for k, t in blocks if t not in drop]
     out: list[str] = []
     for i, (kind, text) in enumerate(blocks):
         if i:   # list items and table rows stay on consecutive lines, everything else gets a blank line
@@ -156,6 +183,21 @@ def extract_html(path: Path) -> ExtractResult:
 
 # ---------------------------------------------------------------- PDF
 
+def _is_real_table(table, page) -> bool:
+    """pdfplumber also reports page frames and signature boxes as 'tables': a whole page of text then
+    becomes one cell. A real table has >= 2 rows and >= 2 columns, short cells and does not cover the page."""
+    rows = [r for r in table.extract() if any(c for c in r)]
+    if len(rows) < 2 or max(len(r) for r in rows) < 2:
+        return False
+    x0, top, x1, bottom = table.bbox
+    if (x1 - x0) * (bottom - top) > 0.8 * float(page.width) * float(page.height):
+        return False
+    cells = [c for r in rows for c in r if c]
+    filled = len(cells) / sum(len(r) for r in rows)          # text lines in a frame: 1 filled cell of 27
+    per_row = len(cells) / len(rows)
+    return filled >= 0.4 and per_row >= 2 and sum(len(c) for c in cells) / max(len(cells), 1) < 200
+
+
 def extract_pdf(path: Path) -> ExtractResult:
     """Text per page (pages separated by \\f); tables become markdown rows and are removed
     from the running text, so a table is not read twice and its cells do not get scrambled."""
@@ -165,7 +207,7 @@ def extract_pdf(path: Path) -> ExtractResult:
     with pdfplumber.open(path) as pdf:
         meta_title = (pdf.metadata or {}).get("Title", "") or ""
         for page in pdf.pages:
-            tables = page.find_tables()
+            tables = [t for t in page.find_tables() if _is_real_table(t, page)]
             boxes = [t.bbox for t in tables]
 
             def outside(obj, boxes=boxes) -> bool:
@@ -251,12 +293,12 @@ def extract_docx(path: Path) -> ExtractResult:
 
 # ---------------------------------------------------------------- dispatch
 
-def extract(path: Path) -> ExtractResult:
+def extract(path: Path, host: str = "") -> ExtractResult:
     suffix = path.suffix.lower()
     if suffix in (".txt", ".md"):
         return extract_text_file(path)
     if suffix in (".html", ".htm"):
-        return extract_html(path)
+        return extract_html(path, host)
     if suffix == ".pdf":
         return extract_pdf(path)
     if suffix == ".docx":

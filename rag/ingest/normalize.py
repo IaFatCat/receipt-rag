@@ -14,7 +14,7 @@ PAGE_NUMBER = re.compile(r"^\s*((page|стор\.?|сторінка)\s+)?\d+\s*((
 NUMBERED_TITLE = re.compile(r"^\d+\.\s+[A-ZА-ЯІЇЄҐ]")
 AMENDMENT = re.compile(r"\{[^{}]{3,2000}\}")    # zakon.rada / kodeksy notes: {Із змінами, внесеними згідно з ...}
 EDITION = re.compile(r"(?:збережена\s+)?редакц(?:ія|ії)\s+(?:від|станом на)\s+(\d{2})\.(\d{2})\.(\d{4})", re.I)
-EDGE_LINES = 3              # running headers / footers live in the first / last lines of a page
+EDGE_LINES = 6              # running headers / footers / e-signature stamps live in the first / last lines of a page
 REPEAT_SHARE = 0.6          # a line on >= 60% of the pages is a header or footer
 
 
@@ -121,7 +121,9 @@ def strip_site_boilerplate(texts: dict[str, str], hosts: dict[str, str], min_doc
     for host, ids in by_host.items():
         if len(ids) < min_docs:
             continue
-        counts = Counter(ln for i in ids for ln in {l.strip() for l in texts[i].split("\n") if len(l.strip()) > 3})
+        # markdown headings are structure, not chrome, even when every page has them ('## Повна відповідь')
+        counts = Counter(ln for i in ids for ln in {l.strip() for l in texts[i].split("\n")
+                                                    if len(l.strip()) > 3 and not l.lstrip().startswith("#")})
         need = max(min_docs, math.ceil(share * len(ids)))
         chrome = {ln for ln, n in counts.items() if n >= need}
         if not chrome:

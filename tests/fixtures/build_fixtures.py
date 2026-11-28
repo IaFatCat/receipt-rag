@@ -30,12 +30,16 @@ def kodeksy(title: str, body: str) -> str:
 
 
 def zir(qid: int, question: str, answer: str) -> str:
+    """Same markup as zir.tax.gov.ua: question and answer are sibling <fieldset>s, the answer has
+    «Коротка:» / «Повна:» labels in <strong> followed by <br>."""
     return f"""<!doctype html><html><head><meta charset="utf-8"><title>База Знань</title></head><body>
 <nav><a href="/">Головна</a> | <a href="/bz">База знань</a></nav>
 <div id="cookie-consent">Ми використовуємо cookies. <button>Погоджуюсь</button></div>
-<div class="content"><div class="category">Категорія 103.06 Оподаткування доходів, отриманих на відрядження</div>
-<h2>{question}</h2><div class="answer">{answer}</div>
-<p>Чи була корисна для Вас ця інформація?</p></div>
+<div id="bz_display_window"><div><div><button onclick="closeResult();">Повернутися назад</button></div>
+<div id="bz_hide_window_content"><fieldset class="bz_hide_fieldset ques"><legend class="bz_hide_legend">Питання</legend>
+<span id="eventName">{question}</span></fieldset><fieldset class="bz_hide_fieldset answ"><legend class="bz_hide_legend">Відповідь</legend>
+<span id="eventName">{answer}</span></fieldset></div></div></div>
+<p>Чи була корисна для Вас ця інформація?</p>
 <footer>Державна податкова служба України, 2026</footer></body></html>"""
 
 
@@ -103,6 +107,9 @@ def main() -> None:
 <p>170.9.1. Не вважається доходом платника податку сума коштів, отримана ним на відрядження або під звіт, у разі якщо платник податку звітує про використання таких коштів у порядку, визначеному підпунктом 170.9.2.</p>
 <p>а) добові витрати, але не більше 0,1 розміру мінімальної заробітної плати в разі відрядження в межах України;</p>
 <p>б) не більше 80 євро за кожен день відрядження за кордон.</p>
+<p>170.9.3. Не включаються до доходу витрати на відрядження, підтверджені документально, у разі відрядження:</p>
+<p>до країн, в'їзд до яких здійснюється за наявності візи, – згідно з наказом про відрядження;</p>
+<p>до інших країн – за наявності документальних доказів перебування особи у відрядженні.</p>
 <p>170.9.2. Платник податку зобов'язаний подати звіт про використання коштів, виданих на відрядження або під звіт, до закінчення п'ятого банківського дня, що настає за днем, у якому він закінчує таке відрядження.</p>"""), encoding="utf-8")
 
     (RAW / "law/mfu_59.html").write_text(kodeksy(
@@ -114,7 +121,16 @@ def main() -> None:
 <p>Розділ II. Службові відрядження за кордон</p>
 <p>1. Відрядження працівника за кордон здійснюється за письмовим рішенням керівника.</p>"""), encoding="utf-8")
 
-    zir_answer = ("<p>Відповідно до підпункту 170.9.1 пункту 170.9 статті 170 Податкового кодексу України не вважається "
+    (RAW / "law/rro_st3.html").write_text(kodeksy("Закон про РРО ст. 3", """
+<h1>Про застосування реєстраторів розрахункових операцій<br/> Стаття 3. Обов'язки суб'єктів господарювання</h1>
+<p>Суб'єкти господарювання, які здійснюють розрахункові операції, зобов'язані:</p>
+<p>1) проводити розрахункові операції на повну суму покупки через зареєстровані реєстратори розрахункових операцій;</p>
+<p>2) видавати особі, яка отримує або повертає товар, розрахунковий документ встановленої форми;</p>
+<p>3) друкувати контрольну стрічку та зберігати її протягом трьох років."""), encoding="utf-8")
+
+    zir_answer = ("<strong>Коротка:</strong> <br>&nbsp;&nbsp; Не більше 0,1 розміру мінімальної заробітної плати за день."
+                  "<br>Детальніше в повній відповіді.<br><strong>Повна:</strong><br>"
+                  "<p>Відповідно до підпункту 170.9.1 пункту 170.9 статті 170 Податкового кодексу України не вважається "
                   "доходом сума добових витрат, але не більше 0,1 розміру мінімальної заробітної плати, встановленої на "
                   "1 січня податкового (звітного) року, в розрахунку за кожен календарний день відрядження в межах "
                   "України.</p><p>Сума добових понад цю норму оподатковується як додаткове благо.</p>")
@@ -137,6 +153,7 @@ documents:
      url: "https://kodeksy.com.ua/print/kmu98.htm", work: kmu_98, is_current: false}
   - {id: pku_st170, title: "ПКУ, ст. 170", file: law/pku_170.html, doc_type: law, url: "https://kodeksy.com.ua/print/pku170.htm"}
   - {id: mfu_59, title: "Інструкція № 59", file: law/mfu_59.html, doc_type: order, url: "https://kodeksy.com.ua/print/mfu59.htm"}
+  - {id: rro_st3, title: "Закон про РРО, ст. 3", file: law/rro_st3.html, doc_type: law, url: "https://kodeksy.com.ua/print/rro3.htm"}
   - {id: zir_1, title: "ZIR 1", file: zir/zir_1.html, doc_type: clarification, url: "https://zir.tax.gov.ua/view?id=1", valid_from: 2024-01-10}
   - {id: zir_2, title: "ZIR 2", file: zir/zir_2.html, doc_type: clarification, url: "https://zir.tax.gov.ua/view?id=2", valid_from: 2025-02-01}
   - {id: zir_3, title: "ZIR 3", file: zir/zir_3.html, doc_type: clarification, url: "https://zir.tax.gov.ua/view?id=3"}

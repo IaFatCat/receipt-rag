@@ -38,7 +38,7 @@ LEGAL_HEADINGS = [   # (regex, level): level decides what a new heading closes
     (re.compile(r"^(?:Додаток|ДОДАТОК)(?:\s+\d+)?\s*$"), 2),
 ]
 POINT = re.compile(r"^(\d+(?:\.\d+)*)\.\s+\S")          # '2. Установити...', '170.9.1. витрати...'
-SUBPOINT = re.compile(r"^(?:\d+|[а-яєіїґ])\)\s")         # '1) ...', 'а) ...': part of the current point
+PAREN_POINT = re.compile(r"^(\d+)\)\s+\S")              # '1) проводити розрахункові операції ...'
 
 
 def heading_of(line: str) -> tuple[int, str] | None:
@@ -114,11 +114,26 @@ def parse_sections(text: str, legal: bool = True) -> list[Section]:
             sections.append(Section([t for _, t in stack]))
             continue
         units = sections[-1].units
+        last = units[-1] if units else None
+        if not units and stack and line[:1].islower() and len(line) < 100:
+            # 'Додаток 1' / 'до постанови Кабінету Міністрів України': the heading continues on the next line
+            level, title = stack[-1]
+            stack[-1] = (level, f"{title} {line}"[:160])
+            sections[-1].path = [t for _, t in stack]
+            continue
         if legal and (label := point_label(line)):
             units.append(Unit("point", [line], label))
             continue
+        # '1) ...' is a point of its own in acts numbered that way (Закон про РРО, ст. 3),
+        # but a sub-item when it follows a dotted point ('170.9.1. ... 1) ...').
+        if legal and (m := PAREN_POINT.match(line)) and not (last is not None and last.kind == "point"
+                                                              and not last.label.endswith(")")):
+            units.append(Unit("point", [line], f"п. {m.group(1)})"))
+            continue
         kind = unit_kind(line)
-        last = units[-1] if units else None
+        if last is not None and line[:1].islower() and last.kind != "table":
+            last.lines.append(line)                 # 'нерезидентів, ...;' continues the enumeration above it
+            continue
         if last is not None and last.kind == "point":
             last.lines.append(line)                 # everything up to the next point belongs to the point
         elif last is not None and kind in ("table", "list") and last.kind == kind:
@@ -130,24 +145,40 @@ def parse_sections(text: str, legal: bool = True) -> list[Section]:
 
 # ---------------------------------------------------------------- oversized units
 
-def _split_sentences(text: str) -> list[str]:
-    return re.split(r"(?<=[.!?;])\s+(?=[A-ZА-ЯІЇЄҐ0-9«\"(])", text)
+def _split_long(text: str, max_tokens: int) -> list[str]:
+    """Sentences first; a 'sentence' that is a ';'-separated enumeration is split on ';' as well."""
+    out: list[str] = []
+    for sent in re.split(r"(?<=[.!?;])\s+(?=[A-ZА-ЯІЇЄҐ0-9«\"(])", text):
+        out.extend([sent] if n_tokens(sent) <= max_tokens else re.split(r"(?<=;)\s+", sent))
+    return out
+
+
+LEAD_TOKENS = 40
 
 
 def split_unit(unit: Unit, max_tokens: int) -> list[str]:
-    """A unit above the limit is split on its own boundaries only: by inner paragraphs / items,
-    a table by rows with the header repeated, a long paragraph by sentences."""
+    """A unit above the limit is split on its own boundaries only: a table by rows with the header
+    repeated; a point or paragraph group by its inner paragraphs / items, then by sentences.
+    Every continuation piece starts with the unit's lead-in line (shortened), like a repeated table
+    header: '170.2.2. ... у разі: […]' — so a piece never starts mid-enumeration without context."""
     text = unit.text
     if n_tokens(text) <= max_tokens:
         return [text]
     if unit.kind == "table":
         header = unit.lines[:2] if len(unit.lines) > 1 and set(unit.lines[1].replace("|", "").strip()) <= set("-: ") else unit.lines[:1]
+        if n_tokens("\n".join(header)) > max_tokens // 4:      # a 'header' that long is not a header: no repeat
+            return _pack(unit.lines, max_tokens, "\n")
         return _pack(unit.lines[len(header):], max_tokens, "\n", prefix=header)
+    first_tokens = encoder().encode(unit.lines[0])
+    lead = unit.lines[0] if len(first_tokens) <= LEAD_TOKENS else encoder().decode(first_tokens[:LEAD_TOKENS]).rstrip()
+    lead += " […]"
+    budget = max_tokens - n_tokens(lead) - 2
     pieces: list[str] = []
     for line in unit.lines:
-        pieces.extend([line] if n_tokens(line) <= max_tokens else _split_sentences(line))
+        pieces.extend([line] if n_tokens(line) <= budget else _split_long(line, budget))
     sep = "\n" if unit.kind == "list" else "\n\n"
-    return _pack(pieces, max_tokens, sep)
+    parts = _pack(pieces, budget, sep)
+    return parts[:1] + [f"{lead}\n\n{p}" for p in parts[1:]]
 
 
 def _pack(items: list[str], max_tokens: int, sep: str, prefix: list[str] | None = None) -> list[str]:
@@ -206,8 +237,8 @@ def chunk_stats(chunks: list[dict], units: list[str] | None = None) -> dict:
     (given the structural units of the same documents) legal points that do not fit in one chunk."""
     texts = [c["text"] for c in chunks]
     mid = sum(1 for t in texts if t[:1].islower() or t[:1] in ",.;:)]»")
-    cut_tables = sum(1 for t in texts if any("|" in ln and not (ln.startswith("|") and ln.endswith("|"))
-                                             for ln in t.strip().split("\n")))
+    cut_tables = sum(1 for t in texts if any(ln.count("|") >= 2 and ln.startswith("|") != ln.endswith("|")
+                                             for ln in (x.strip() for x in t.split("\n"))))
     sizes = [n_tokens(t) for t in texts] or [0]
     stats = {"chunks": len(texts), "starts_mid_sentence": mid, "cut_table_rows": cut_tables,
              "avg_tokens": round(sum(sizes) / len(sizes)), "max_tokens": max(sizes)}

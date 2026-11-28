@@ -13,6 +13,12 @@ import sys
 if sys.version_info < (3, 10):
     sys.exit("Python 3.10+ is required")
 
+# Windows uses the ANSI code page (cp1251) when output goes to a pipe, not a console, and
+# characters like '→' in the report crash print(). Always write UTF-8.
+for stream in (sys.stdout, sys.stderr):
+    if hasattr(stream, "reconfigure"):
+        stream.reconfigure(encoding="utf-8", errors="replace")
+
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

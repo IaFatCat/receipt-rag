@@ -106,7 +106,7 @@ def load_and_extract(sources: list[Source], full: bool, audit: Audit) -> list[Do
                 doc.status, doc.note, doc.cached = c["status"], c.get("note", ""), True
                 continue
         try:
-            res = extract(path)
+            res = extract(path, doc.host)
         except Exception as e:  # one broken file must not stop the batch (dead-letter: see audit)
             doc.status, doc.note = "error", f"{type(e).__name__}: {e}"
             audit("error", src.id, error=doc.note)
@@ -288,7 +288,27 @@ def run(full: bool = False) -> dict:
               "formats": sorted({d.src.file.rsplit(".", 1)[-1] for d in docs if d.status == "ok"})}
     (PROCESSED / "chunking_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2),
                                                     encoding="utf-8")
+    (PROCESSED / "chunking_report.md").write_text(report_markdown(report), encoding="utf-8")
     return report
+
+
+def report_markdown(report: dict) -> str:
+    """The comparison table README links to: regenerated on every run, so it never goes stale."""
+    s, f = report["chunking"]["structural"], report["chunking"]["fixed"]
+    docs = report["documents"].values()
+    lines = [f"# Chunking report — dataset `{report['dataset_version']}`", "",
+             f"Документів у sources.yaml: {len(report['documents'])}, проіндексовано: "
+             f"{sum(d['status'] == 'ok' for d in docs)}, формати: {', '.join(report['formats'])}.", "",
+             "| Стратегія | Чанків | Сер. токенів | Макс. токенів | Початок посеред речення | "
+             "Розрізані рядки таблиць | Розрізані одиниці (пункти, абзаци, таблиці) |",
+             "|---|---|---|---|---|---|---|"]
+    for name, st in ((f"structural {CHUNK_TOKENS}", s), (f"fixed {FIXED_TOKENS}/{FIXED_OVERLAP}", f)):
+        lines.append(f"| {name} | {st['chunks']} | {st['avg_tokens']} | {st['max_tokens']} | {st['starts_mid_sentence']} | "
+                     f"{st['cut_table_rows']} | {st.get('units_split', 0)} з {st.get('units_total', 0)} |")
+    lines += ["", "| Документ | Статус | Чанків | Діє з → до |", "|---|---|---|---|"]
+    for doc_id, d in report["documents"].items():
+        lines.append(f"| {doc_id} | {d['status']} | {d['chunks']} | {d['valid_from'] or '?'} → {d['valid_to'] or 'now'} |")
+    return "\n".join(lines) + "\n"
 
 
 def print_report(report: dict) -> None:
