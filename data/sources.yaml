@@ -1,0 +1,201 @@
+# Корпус для RAG: норми про відрядження, авансовий звіт і вимоги до фіскальних чеків.
+# Одне джерело правди для метаданих: ingestion бере звідси назву, тип, доступ і версію документа.
+#
+# Поля:
+#   id          стабільний id документа (з нього будуються chunk_id)
+#   file        шлях у data/raw
+#   url         звідки скачати (python main.py fetch); немає url -> файл уже лежить у репозиторії
+#   doc_type    law | regulation | order | clarification | guidance | internal | faq
+#   work        один і той самий акт у різних редакціях має однаковий work:
+#               старша редакція автоматично отримує valid_to = valid_from наступної
+#   valid_from  дата, з якої діє ця редакція; якщо не задано, береться з "редакція від ДД.ММ.РРРР" у тексті
+#   access      групи, яким видно чанки (фільтр під час пошуку, а не інструкція в промпті)
+#
+# Публічні документи: kodeksy.com.ua (копії НПА, у т.ч. збережені редакції), ZIR ДПС, mof.gov.ua, tax.gov.ua.
+# zakon.rada.gov.ua не використовуємо: блокує запити з серверних IP (403).
+
+defaults:
+  access: [all]
+
+documents:
+
+  # ---------------------------------------------------------------- закони і підзаконні акти (HTML, kodeksy)
+  - id: pku_st44
+    title: "Податковий кодекс України, ст. 44. Підстави для нарахування доходів, витрат..."
+    url: https://kodeksy.com.ua/print/podatkovij_kodeks_ukraini/statja-44.htm
+    file: law/pku_st44.html
+    doc_type: law
+    work: pku_st44
+
+  - id: pku_st140
+    title: "Податковий кодекс України, ст. 140. Різниці, які виникають при здійсненні фінансових операцій"
+    url: https://kodeksy.com.ua/print/podatkovij_kodeks_ukraini/statja-140.htm
+    file: law/pku_st140.html
+    doc_type: law
+    work: pku_st140
+
+  - id: pku_st170
+    title: "Податковий кодекс України, ст. 170. Особливості нарахування та оподаткування окремих видів доходів"
+    url: https://kodeksy.com.ua/print/podatkovij_kodeks_ukraini/statja-170.htm
+    file: law/pku_st170.html
+    doc_type: law
+    work: pku_st170
+
+  - id: rro_law_st3
+    title: "Закон «Про застосування реєстраторів розрахункових операцій», ст. 3"
+    url: https://kodeksy.com.ua/print/pro_zastosuvannya_reestratoriv_rozrahunkovih_operatsij/statja-3.htm
+    file: law/rro_law_st3.html
+    doc_type: law
+    work: rro_law_st3
+
+  - id: kmu_98_ed2013
+    title: "Постанова КМУ № 98 від 02.02.2011 «Про суми та склад витрат на відрядження...» (збережена редакція)"
+    url: https://kodeksy.com.ua/print/norm_akt/source-КМУ/type-Постанова/98-2011-п-02.02.2011.htm
+    file: regulation/kmu_98_ed2013.html
+    doc_type: regulation
+    work: kmu_98
+    valid_from: 2013-02-28        # «Збережена редакція від 28.02.2013»; чинна редакція новіша -> пастка «застаріла версія»
+    is_current: false
+
+  - id: mfu_59
+    title: "Наказ МФУ № 59 від 13.03.1998 «Інструкція про службові відрядження в межах України та за кордон»"
+    url: https://kodeksy.com.ua/print/norm_akt/source-МФУ/type-Наказ/59-13.03.1998.htm
+    file: order/mfu_59_instr_vidriadzhennia.html
+    doc_type: order
+    work: mfu_59
+
+  - id: mfu_841
+    title: "Наказ МФУ № 841 від 28.09.2015 «Про затвердження форми Звіту про використання коштів, наданих на відрядження або під звіт»"
+    url: https://kodeksy.com.ua/print/norm_akt/source-МФУ/type-Наказ/841-28.09.2015.htm
+    file: order/mfu_841_avansovyi_zvit.html
+    doc_type: order
+    work: mfu_841
+
+  - id: mfu_13
+    title: "Наказ МФУ № 13 від 21.01.2016 «Положення про форму та зміст розрахункових документів»"
+    url: https://kodeksy.com.ua/print/norm_akt/source-МФУ/type-Наказ/13-21.01.2016.htm   # адреса за шаблоном kodeksy
+    file: order/mfu_13_rozrakhunkovi_dokumenty.html
+    doc_type: order
+    work: mfu_13
+
+  - id: mfu_88
+    title: "Наказ МФУ № 88 від 24.05.1995 «Положення про документальне забезпечення записів у бухгалтерському обліку»"
+    url: https://kodeksy.com.ua/print/norm_akt/source-МФУ/type-Наказ/88-24.05.1995.htm   # адреса за шаблоном kodeksy
+    file: order/mfu_88_pervynni_dokumenty.html
+    doc_type: order
+    work: mfu_88
+
+  - id: kzpp_st121
+    title: "Кодекс законів про працю України, ст. 121. Гарантії і компенсації при службових відрядженнях"
+    url: https://kodeksy.com.ua/print/kodeks_zakoniv_pro_pratsyu_ukraini/statja-121.htm   # адреса за шаблоном kodeksy
+    file: law/kzpp_st121.html
+    doc_type: law
+    work: kzpp_st121
+
+  - id: buh_law_st9
+    title: "Закон «Про бухгалтерський облік та фінансову звітність в Україні», ст. 9. Первинні облікові документи"
+    url: https://kodeksy.com.ua/print/pro_buhgalterskij_oblik_ta_finansovu_zvitnist_v_ukraini/statja-9.htm   # адреса за шаблоном kodeksy
+    file: law/buh_law_st9.html
+    doc_type: law
+    work: buh_law_st9
+
+  # ---------------------------------------------------------------- PDF: Мінфін і ДПС
+  - id: mfu_601
+    title: "Наказ МФУ № 601 від 22.11.2024 «Про внесення змін до наказу Міністерства фінансів України від 21 січня 2016 року № 13»"
+    url: "https://www.mof.gov.ua/storage/files/1_%D0%9D%D0%B0%D0%BA%D0%B0%D0%B7(1).pdf"
+    file: pdf/mfu_601_zminy_do_nakazu_13.pdf
+    doc_type: order
+    work: mfu_601
+    valid_from: 2025-03-01        # нові форми фіскальних чеків застосовуються з 01.03.2025
+
+  - id: dps_kyiv_pamiatka_rozr_dokumenty
+    title: "ГУ ДПС у м. Києві. Пам'ятка «Зміни до розрахункових документів»"
+    url: https://kyiv.tax.gov.ua/data/material/000/754/883873/Pam_yatka_2_Zm_ni_do_rozrahunkovih_dokument_v.pdf
+    file: pdf/dps_kyiv_pamiatka_zminy_rozr_dokumentiv.pdf
+    doc_type: guidance
+    work: dps_kyiv_pamiatka_rozr_dokumenty
+    valid_from: 2025-03-01
+
+  - id: dps_ternopil_el_fisk_dokumenty
+    title: "ГУ ДПС у Тернопільській області. «Електронні фіскальні документи: як бізнесу дотримуватись вимог Закону № 265»"
+    url: https://tr.tax.gov.ua/data/material/000/784/916005/Elektronn_f_skaln_20.06.pdf
+    file: pdf/dps_ternopil_elektronni_fiskalni_dokumenty.pdf
+    doc_type: guidance
+    work: dps_ternopil_el_fisk_dokumenty
+    valid_from: 2025-06-20
+
+  # ---------------------------------------------------------------- роз'яснення ДПС (ZIR, HTML)
+  - {id: zir_40109, file: zir/zir_40109.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=40109",
+     title: "ZIR 40109. Який розмір добових витрат на відрядження не включається до оподатковуваного доходу?"}
+  - {id: zir_40961, file: zir/zir_40961.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=40961",
+     title: "ZIR 40961. Чи включається до витрат на відрядження вартість харчування, включена до проїзних документів?"}
+  - {id: zir_40347, file: zir/zir_40347.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=40347",
+     title: "ZIR 40347. Чи застосовується підвищуючий коефіцієнт до добових понад норму?"}
+  - {id: zir_40287, file: zir/zir_40287.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=40287",
+     title: "ZIR 40287. Добові при відрядженні до країни, в'їзд до якої за візою"}
+  - {id: zir_41033, file: zir/zir_41033.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=41033",
+     title: "ZIR 41033. Добові, якщо протягом доби особа перебувала і в Україні, і за кордоном"}
+  - {id: zir_40944, file: zir/zir_40944.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=40944",
+     title: "ZIR 40944. Термін повернення коштів, якщо відрядження не відбулося"}
+  - {id: zir_41235, file: zir/zir_41235.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=41235",
+     title: "ZIR 41235. Термін повернення невикористаних коштів, виданих на відрядження"}
+  - {id: zir_43460, file: zir/zir_43460.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=43460",
+     title: "ZIR 43460. Терміни звітування для бюджетних установ"}
+  - {id: zir_41008, file: zir/zir_41008.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=41008",
+     title: "ZIR 41008. Чи є додатковим благом відшкодована вартість квитка"}
+  - {id: zir_28201, file: zir/zir_28201.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=28201",
+     title: "ZIR 28201. ЄСВ на витрати на відрядження понад встановлені норми"}
+  - {id: zir_42677, file: zir/zir_42677.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=42677",
+     title: "ZIR 42677. Обов'язкові реквізити фіскального чека за наказом Мінфіну № 601"}
+  - {id: zir_41600, file: zir/zir_41600.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=41600",
+     title: "ZIR 41600. Відповідальність, якщо фіскальний чек містить усі обов'язкові реквізити, але..."}
+  - {id: zir_37482, file: zir/zir_37482.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=37482",
+     title: "ZIR 37482. Вимоги до форми і змісту розрахункових документів РРО"}
+  - {id: zir_43269, file: zir/zir_43269.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=43269",
+     title: "ZIR 43269. Рядок 15 «вид операції» фіскального касового чека"}
+  - {id: zir_42752, file: zir/zir_42752.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=42752",
+     title: "ZIR 42752. Рядок 19 «засоби оплати» фіскального касового чека"}
+  - {id: zir_42765, file: zir/zir_42765.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=42765",
+     title: "ZIR 42765. Рядки 12–17 фіскального чека при еквайрингу"}
+  - {id: zir_40756, file: zir/zir_40756.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=40756",
+     title: "ZIR 40756. Рядок 1 «найменування СГ» фіскального чека"}
+  - {id: zir_42877, file: zir/zir_42877.html, doc_type: clarification, url: "https://zir.tax.gov.ua/main/bz/view/?src=ques&id=42877",
+     title: "ZIR 42877. Рядки 18 та 19 фіскального чека у ФОП"}
+
+  # ---------------------------------------------------------------- внутрішні документи (синтетичні, вигадана компанія)
+  # Згенеровані scripts/make_internal_docs.py; лежать у репозиторії. Дві версії положення -> пастка «застаріла версія».
+  - id: internal_polozhennia_2024
+    title: "ТОВ «Приклад Авто». Положення про службові відрядження (редакція 2024)"
+    file: internal/polozhennia_vidriadzhennia_2024.docx
+    doc_type: internal
+    work: internal_polozhennia
+    valid_from: 2024-01-01
+
+  - id: internal_polozhennia_2025
+    title: "ТОВ «Приклад Авто». Положення про службові відрядження (редакція 2025)"
+    file: internal/polozhennia_vidriadzhennia_2025.docx
+    doc_type: internal
+    work: internal_polozhennia
+    valid_from: 2025-07-01
+
+  - id: internal_nakaz_limity_kerivnykiv
+    title: "ТОВ «Приклад Авто». Наказ про ліміти витрат на відрядження для керівників"
+    file: internal/nakaz_limity_kerivnykiv.docx
+    doc_type: internal
+    work: internal_nakaz_limity_kerivnykiv
+    valid_from: 2025-07-01
+    access: [accounting]
+
+  - id: internal_faq_avansovyi_zvit
+    title: "ТОВ «Приклад Авто». FAQ бухгалтерії: авансовий звіт"
+    file: internal/faq_avansovyi_zvit.md
+    doc_type: faq
+    work: internal_faq_avansovyi_zvit
+    valid_from: 2025-07-01
+
+  - id: internal_perevirka_cheka
+    title: "ТОВ «Приклад Авто». Інструкція: перевірка чека перед прийняттям до авансового звіту"
+    file: internal/instruktsiia_perevirka_cheka.md
+    doc_type: internal
+    work: internal_perevirka_cheka
+    valid_from: 2025-07-01
