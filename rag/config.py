@@ -54,3 +54,16 @@ CACHE_ONLY = os.environ.get("RAG_CACHE_ONLY", "") not in ("", "0", "false", "Fal
 CANDIDATES = 30             # per retriever (dense, BM25) before fusion; also what the reranker sees
 RRF_K = 60                  # reciprocal rank fusion constant (Cormack et al. 2009)
 TOP_K = 10
+
+# ---------------------------------------------------------------- step 3: answers (OpenRouter, OpenAI-compatible API)
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
+OPENROUTER_BASE_URL = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
+GEN_MODEL = os.environ.get("GEN_MODEL", "openai/gpt-4o-mini")        # answers: cheap and fast
+JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "openai/gpt-4.1-mini")   # step 4: one class stronger than the generator
+PROMPT_VERSION = os.environ.get("PROMPT_VERSION", "v1")
+PROMPTS = ROOT / "prompts"
+LLM_BUDGET_USD = float(os.environ.get("LLM_BUDGET_USD", "1.0"))     # hard stop per process: no runaway loops
+
+CONTEXT_TOKENS = 3000       # budget for the sources block; the rest of the window stays free for the answer
+ABSTAIN_SCORE = 0.15        # top rerank score below this: nothing relevant -> «не знаю» without an LLM call
+MIN_CONTEXT_SCORE = 0.05    # chunks scored below this by the reranker are noise, not context

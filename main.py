@@ -6,6 +6,7 @@
     python main.py index               # chunks -> embeddings (Ollama bge-m3, cached) -> Qdrant
     python main.py search "питання" [--as-of 2025-08-01] [--groups all accounting] [--mode hybrid_rerank]
     python main.py eval-retrieval      # hit@k / recall@k / MRR for structural & fixed × 4 retrieval modes
+    python main.py ask "питання" [--as-of 2025-08-01] [--groups all accounting]   # answer with citations
 """
 
 from __future__ import annotations
@@ -80,6 +81,21 @@ async def cmd_search(embedder, reranker, client, args) -> None:
     reranker.cache.save()
 
 
+async def cmd_ask(embedder, reranker, client, args) -> None:
+    from rag.answer import answer
+    from rag.llm import OpenRouterClient
+    from rag.retrieve import MetaFilter, Retriever
+    llm = OpenRouterClient()
+    retriever = Retriever("structural", client, embedder, reranker)
+    result = await answer(args.query, retriever, llm, MetaFilter(groups=args.groups, as_of=args.as_of))
+    embedder.cache.save()
+    reranker.cache.save()
+    print(result.render())
+    print(f"\n[{result.model} · prompt {result.prompt_version} · gate: {result.gate or '—'} · "
+          f"top rerank {result.top_score if result.top_score is None else round(result.top_score, 3)} · "
+          f"context {result.context_tokens} tok · {result.cost_usd:.5f} USD · {result.latency_s} s]")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
@@ -96,6 +112,10 @@ def main() -> None:
     s.add_argument("--strategy", default="structural", choices=["structural", "fixed"])
     s.add_argument("-k", type=int, default=5)
     sub.add_parser("eval-retrieval", help="retrieval metrics for all configurations")
+    a = sub.add_parser("ask", help="answer a question with citations (OpenRouter)")
+    a.add_argument("query")
+    a.add_argument("--as-of", type=date.fromisoformat, default=None, help="date of the receipt, YYYY-MM-DD")
+    a.add_argument("--groups", nargs="+", default=["all"])
     args = ap.parse_args()
 
     if args.cmd in (None, "fetch"):
@@ -106,7 +126,7 @@ def main() -> None:
         from rag.ingest.pipeline import print_report, run
         print_report(run(full=getattr(args, "full", False)))
         print()
-    if args.cmd in (None, "index", "search", "eval-retrieval"):
+    if args.cmd in (None, "index", "search", "eval-retrieval", "ask"):
         from rag.index.store import open_client
         embedder, reranker = models()
         client = open_client()
@@ -117,6 +137,8 @@ def main() -> None:
                 asyncio.run(cmd_eval(embedder, reranker, client))
             if args.cmd == "search":
                 asyncio.run(cmd_search(embedder, reranker, client, args))
+            if args.cmd == "ask":
+                asyncio.run(cmd_ask(embedder, reranker, client, args))
         finally:
             client.close()
 
