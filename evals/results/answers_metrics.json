@@ -3,23 +3,23 @@
   "questions": 29,
   "answerable": 22,
   "unanswerable": 7,
-  "verified": 2,
+  "verified": 29,
   "abstention_acc": 0.931,
   "false_answer_rate": 0.143,
   "missed_answer_rate": 0.045,
-  "key_facts_recall": 0.852,
+  "key_facts_recall": 0.786,
   "forbidden_rate": 0.0,
   "source_hit": 0.955,
-  "judge_pass": 0.862,
+  "judge_pass": 0.793,
   "faithfulness": 1.0,
   "claims": 35,
   "gen_cost_per_1000_usd": 0.38,
-  "eval_cost_per_1000_usd": 0.814,
-  "avg_latency_s": 2.2,
+  "eval_cost_per_1000_usd": 0.819,
+  "avg_latency_s": 0.0,
   "by_category": {
    "factual": {
     "n": 11,
-    "judge_pass": 0.727,
+    "judge_pass": 0.545,
     "abstention_acc": 0.909
    },
    "trap_similar": {
@@ -57,11 +57,11 @@
  },
  "judge_calibration": {
   "labeled": 29,
-  "agreement": 0.897,
-  "kappa": 0.514,
+  "agreement": 0.828,
+  "kappa": 0.356,
   "confusion": {
-   "human_pass_judge_pass": 24,
-   "human_pass_judge_fail": 2,
+   "human_pass_judge_pass": 22,
+   "human_pass_judge_fail": 4,
    "human_fail_judge_pass": 1,
    "human_fail_judge_fail": 2
   },
@@ -71,6 +71,18 @@
     "human": "pass",
     "judge": "fail",
     "judge_reason": "Основна відповідь системи містить дві різні строки подання звіту (п'ятий та третій банківський день), що суперечить еталону, де вказано лише п'ятий банківський день, тому користувач не зрозуміє, який строк застосовувати."
+   },
+   {
+    "id": "f09",
+    "human": "pass",
+    "judge": "fail",
+    "judge_reason": "Відповідь системи не враховує умову про виділення вартості харчування окремо і не пояснює, що якщо харчування не виділено окремо, воно не включається до добових, що суперечить еталонній відповіді."
+   },
+   {
+    "id": "f11",
+    "human": "pass",
+    "judge": "fail",
+    "judge_reason": "Система помилково вказала, що добові зменшуються на 80%, тоді як еталонна відповідь говорить про зменшення на 20% при одноразовому харчуванні."
    },
    {
     "id": "s01",

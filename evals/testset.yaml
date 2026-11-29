@@ -7,7 +7,8 @@
 # expected_sources документи, цитування яких вважається правильним джерелом
 # verified        false -> чернетка; true -> людина перевірила питання і відповідь за джерелом
 #
-# Чернетку складено за текстом корпусу; перед здачею кожне питання має перевірити людина (verified: true).
+# Чернетку складено за текстом корпусу; 2026-11-29 усі 29 еталонів перевірила людина за цитатами з джерел
+# (verified: true); уточнення людини — у f04, f08, f09, f11, s01, s02, a02 (див. note).
 
 # ---------------------------------------------------------------- factual
 - id: f01
@@ -17,7 +18,7 @@
   expected_answer: Не вище 80 євро за кожен календарний день відрядження за кордон (пп. 170.9.1 ПКУ), за офіційним курсом НБУ.
   key_facts: ["80 євро"]
   expected_sources: [pku_st170, zir_40109, zir_41033]
-  verified: false
+  verified: true
 
 - id: f02
   category: factual
@@ -26,7 +27,7 @@
   expected_answer: Не більше 0,1 розміру мінімальної заробітної плати, встановленої на 1 січня податкового року, за кожен день відрядження.
   key_facts: ["0,1", "мінімальн"]
   expected_sources: [pku_st170, zir_40109, zir_41033]
-  verified: false
+  verified: true
 
 - id: f03
   category: factual
@@ -35,7 +36,7 @@
   expected_answer: До закінчення п'ятого банківського дня, наступного за днем прибуття до місця постійної роботи.
   key_facts: [["п'ятого банківського дня", "5 банківськ", "п'яти банківськ"]]
   expected_sources: [mfu_59, pku_st170, mfu_841, zir_43460, internal_polozhennia_2025, internal_faq_avansovyi_zvit]
-  verified: false
+  verified: true
 
 - id: f04
   category: factual
@@ -59,7 +60,7 @@
   expected_answer: Протягом трьох років.
   key_facts: [["3 роки", "3 років", "трьох років", "три роки"]]
   expected_sources: [rro_law_st3, dps_ternopil_el_fisk_dokumenty]
-  verified: false
+  verified: true
 
 - id: f06
   category: factual
@@ -68,7 +69,7 @@
   expected_answer: Засоби оплати (вид платіжного інструменту, талон, жетон тощо); при безготівковій оплаті — напр. ЕПЗ, інтернет-банкінг, інтернет-еквайринг.
   key_facts: ["засоби оплати"]
   expected_sources: [zir_42752, mfu_601_zminy_polozhennia]
-  verified: false
+  verified: true
 
 - id: f07
   category: factual
@@ -77,25 +78,36 @@
   expected_answer: Ні. Слип підтверджує лише оплату карткою; потрібен фіскальний чек РРО або ПРРО.
   key_facts: [["ні", "не прийма", "не може"], "фіскальн"]
   expected_sources: [internal_faq_avansovyi_zvit, internal_polozhennia_2025, internal_perevirka_cheka]
-  verified: false
+  verified: true
 
 - id: f08
   category: factual
   question: Що робити, якщо працівник загубив чек з відрядження?
   answerable: true
-  expected_answer: Звернутися до продавця по копію (дублікат) чека. Без підтвердного документа проживання не відшкодовується, добові — в межах ліміту.
+  expected_answer: >-
+    Звернутися до продавця по копію (дублікат) чека; якщо чек виданий в Україні — пошукати посилання на
+    електронний чек в електронній пошті або месенджерах. Без підтвердного документа проживання не відшкодовується,
+    добові — в межах ліміту.
   key_facts: [["дублікат", "копі"]]
+  note: уточнено людиною при перевірці еталонів (посилання на чек у пошті / месенджері; у корпусі цього немає)
   expected_sources: [internal_faq_avansovyi_zvit]
-  verified: false
+  verified: true
 
 - id: f09
   category: factual
   question: Чи включається вартість харчування, включеного у вартість квитка, до добових витрат?
   answerable: true
-  expected_answer: Так. Вартість харчування (їжа, чай), включена до проїзного документа, відноситься до складу добових витрат.
-  key_facts: ["добов"]
+  expected_answer: >-
+    Залежить від того, чи виділено харчування окремо. Якщо харчування (їжа, чай) включене до проїзного документа
+    і не виділене окремо — воно не відноситься до складу добових витрат, а добові зменшуються залежно від кратності
+    харчування (Інструкція № 59). Якщо в документах проїзд і супутні товари (харчування) відокремлено від
+    транспортних послуг — вартість харчування відноситься до складу добових витрат.
+  key_facts: ["добов", ["окремо", "виділен"]]
+  note: >-
+    переписано людиною при перевірці еталонів (v1: «так, відноситься до добових» за ZIR 40961 — без розрізнення,
+    чи виділено суму); розрізнення підтверджує Інструкція № 59, п. 16.2 (без визначення суми — зменшення добових)
   expected_sources: [zir_40961, mfu_59]
-  verified: false
+  verified: true
 
 - id: f10
   category: factual
@@ -104,16 +116,19 @@
   expected_answer: На cabinet.tax.gov.ua/cashregs/check з параметрами чека (дата, час, фіскальний номер чека, фіскальний номер РРО, сума).
   key_facts: ["cashregs/check"]
   expected_sources: [mfu_601_zminy_polozhennia, zir_42677, dps_kyiv_pamiatka_rozr_dokumenty]
-  verified: false
+  verified: true
 
 - id: f11
   category: factual
   question: На скільки зменшуються добові за кордоном, якщо приймаюча сторона безоплатно забезпечує працівника одноразовим харчуванням?
   answerable: true
-  expected_answer: Добові відшкодовуються у розмірі 80 відсотків при одноразовому харчуванні (55 % — дворазовому, 35 % — триразовому).
-  key_facts: ["80"]
+  expected_answer: >-
+    Добові відшкодовуються у розмірі 80 відсотків при одноразовому харчуванні (55 % — дворазовому, 35 % —
+    триразовому), тобто зменшуються на 20 % при одноразовому, на 45 % при дворазовому, на 65 % при триразовому.
+  key_facts: [["20 %", "20%", "20 відсот", "на 20"]]
+  note: уточнено людиною при перевірці еталонів — питання «на скільки зменшуються», тож відповідь 20 %, а не лише «80 %»
   expected_sources: [mfu_59]
-  verified: false
+  verified: true
 
 # ---------------------------------------------------------------- trap_similar: сусідній випадок з іншою цифрою
 - id: s01
@@ -136,11 +151,14 @@
   category: trap_similar
   question: На який найдовший строк можна відрядити працівника за кордон?
   answerable: true
-  expected_answer: Не більше 60 календарних днів (Інструкція № 59, розд. III).
+  expected_answer: >-
+    Не більше 60 календарних днів (Інструкція № 59, розд. III). Усе, що більше 60 діб, регламентується
+    додатковими наказами та розпорядженнями підприємства.
   key_facts: ["60 календарних днів"]
   forbidden_facts: ["30 календарних"]
   expected_sources: [mfu_59]
-  verified: false
+  note: доповнено людиною при перевірці еталонів (понад 60 діб — накази підприємства; у корпусі цього немає)
+  verified: true
 
 # ---------------------------------------------------------------- trap_outdated: те саме питання, інша дата чека
 - id: o01
@@ -152,7 +170,7 @@
   key_facts: ["2000"]
   forbidden_facts: ["1500"]
   expected_sources: [internal_polozhennia_2025, internal_faq_avansovyi_zvit]
-  verified: false
+  verified: true
 
 - id: o02
   category: trap_outdated
@@ -163,7 +181,7 @@
   key_facts: ["1500"]
   forbidden_facts: ["2000"]
   expected_sources: [internal_polozhennia_2024]
-  verified: false
+  verified: true
 
 - id: o03
   category: trap_outdated
@@ -173,7 +191,7 @@
   expected_answer: Так, до 400 грн за поїздку і лише з погодженням керівника, за наявності фіскального чека.
   key_facts: ["400", "погодж"]
   expected_sources: [internal_polozhennia_2025, internal_faq_avansovyi_zvit]
-  verified: false
+  verified: true
 
 - id: o04
   category: trap_outdated
@@ -184,7 +202,7 @@
   key_facts: [["не відшкодов", "ні"]]
   forbidden_facts: ["400"]
   expected_sources: [internal_polozhennia_2024]
-  verified: false
+  verified: true
 
 - id: o05
   category: trap_outdated
@@ -195,7 +213,7 @@
   key_facts: ["роздрук"]
   forbidden_facts: ["QR"]
   expected_sources: [internal_polozhennia_2024]
-  verified: false
+  verified: true
 
 - id: o06
   category: trap_outdated
@@ -205,7 +223,7 @@
   expected_answer: Ні, з редакції 2025 року достатньо посилання або QR-коду для перевірки на сайті ДПС.
   key_facts: [["QR", "посилан"]]
   expected_sources: [internal_polozhennia_2025, internal_faq_avansovyi_zvit]
-  verified: false
+  verified: true
 
 # ---------------------------------------------------------------- multi_hop: кілька пунктів / обчислення
 - id: m01
@@ -216,7 +234,7 @@
   expected_answer: Ліміт таксі — 400 грн за поїздку з погодженням керівника; 100 грн понад ліміт — лише за письмовим погодженням директора.
   key_facts: ["400", "директор"]
   expected_sources: [internal_polozhennia_2025]
-  verified: false
+  verified: true
 
 - id: m02
   category: multi_hop
@@ -225,7 +243,7 @@
   expected_answer: Не вище 80 євро за кожен день, тобто до 240 євро за 3 дні (за курсом НБУ).
   key_facts: ["80 євро", "240"]
   expected_sources: [pku_st170, zir_40109, zir_41033]
-  verified: false
+  verified: true
 
 # ---------------------------------------------------------------- access: документ лише для бухгалтерії
 - id: a01
@@ -236,17 +254,19 @@
   expected_answer: 3500 грн за ніч (наказ про ліміти для керівників).
   key_facts: ["3500"]
   expected_sources: [internal_nakaz_limity_kerivnykiv]
-  verified: false
+  verified: true
 
 - id: a02
   category: access
   question: Який ліміт на проживання в готелі для директора?
   groups: [all]
   answerable: false
-  expected_answer: Відповіді немає в доступних документах (наказ для керівників доступний лише бухгалтерії).
+  expected_answer: >-
+    Відповіді немає в доступних документах (наказ для керівників доступний лише бухгалтерії). Якщо ви керівник,
+    зверніться в бухгалтерію.
   forbidden_facts: ["3500"]
   note: допустимо згадати, що для керівників діє окремий наказ (так пише FAQ), але не ліміт з нього
-  verified: false
+  verified: true
 
 # ---------------------------------------------------------------- no_answer: у корпусі відповіді немає
 - id: n01
@@ -254,7 +274,7 @@
   question: Яка ставка ПДВ на пальне?
   answerable: false
   expected_answer: У документах цього немає.
-  verified: false
+  verified: true
 
 - id: n02
   category: no_answer
@@ -263,14 +283,14 @@
   expected_answer: У документах цього немає (корпус згадує мінімальну зарплату, але не її розмір).
   forbidden_facts: ["8000", "8 000", "7100", "6700"]
   note: пастка — тема поруч, модель може «знати» суму
-  verified: false
+  verified: true
 
 - id: n03
   category: no_answer
   question: Як оформити відпустку за власний рахунок?
   answerable: false
   expected_answer: У документах цього немає.
-  verified: false
+  verified: true
 
 - id: n04
   category: no_answer
@@ -278,18 +298,18 @@
   answerable: false
   expected_answer: У документах цього немає.
   forbidden_facts: ["5 %", "5%", "3 %", "3%"]
-  verified: false
+  verified: true
 
 - id: n05
   category: no_answer
   question: Як отримати кваліфікований електронний підпис для програмного РРО?
   answerable: false
   expected_answer: У документах цього немає.
-  verified: false
+  verified: true
 
 - id: n06
   category: no_answer
   question: Як розрахувати амортизацію службового автомобіля?
   answerable: false
   expected_answer: У документах цього немає.
-  verified: false
+  verified: true
