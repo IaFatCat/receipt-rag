@@ -29,8 +29,20 @@ jobs:
         env:
           RAG_CACHE_ONLY: "1"
           TIKTOKEN_CACHE_DIR: ${{ github.workspace }}/.tiktoken-cache
+      # Answer evaluation: generation, judge and faithfulness are replayed from data/index/llm_cache.json,
+      # so a push that changes nothing costs nothing. A changed prompt / chunk / test item is a cache miss:
+      # with the OPENROUTER_API_KEY secret it is paid for (budget below), without it the step fails loudly.
+      # --check: exit 1 when a metric falls below evals/thresholds.yaml.
+      - name: eval-answers --check (thresholds)
+        if: hashFiles('data/index/llm_cache.json') != ''
+        run: python main.py eval-answers --check
+        env:
+          RAG_CACHE_ONLY: "1"
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          LLM_BUDGET_USD: "0.20"
+          TIKTOKEN_CACHE_DIR: ${{ github.workspace }}/.tiktoken-cache
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('evals/results/retrieval.md') != ''
         with:
-          name: retrieval-report
+          name: eval-reports
           path: evals/results/

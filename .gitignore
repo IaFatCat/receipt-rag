@@ -9,3 +9,4 @@ data/processed/audit.jsonl
 .tiktoken-cache/
 # derived from chunks + cached vectors, rebuilt by `python main.py index`
 data/index/qdrant/
+evals/human_labels — копия.csv

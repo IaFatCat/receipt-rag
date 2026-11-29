@@ -1,0 +1,295 @@
+# Тестсет відповідей (крок 4). Кожне питання прив'язане до тексту корпусу (data/processed/chunks.jsonl).
+#
+# category        factual | multi_hop | trap_similar | trap_outdated | access | no_answer
+# answerable      чи має система відповісти (з урахуванням дати й групи доступу); false -> правильно лише «не знаю»
+# key_facts       що має бути у відповіді; елемент-список = будь-який з варіантів ("3 роки" / "трьох років")
+# forbidden_facts чого не має бути (значення зі старої редакції, сусіднього випадку, закритого документа)
+# expected_sources документи, цитування яких вважається правильним джерелом
+# verified        false -> чернетка; true -> людина перевірила питання і відповідь за джерелом
+#
+# Чернетку складено за текстом корпусу; перед здачею кожне питання має перевірити людина (verified: true).
+
+# ---------------------------------------------------------------- factual
+- id: f01
+  category: factual
+  question: Яка максимальна сума добових за кожен день відрядження за кордон не включається до оподатковуваного доходу?
+  answerable: true
+  expected_answer: Не вище 80 євро за кожен календарний день відрядження за кордон (пп. 170.9.1 ПКУ), за офіційним курсом НБУ.
+  key_facts: ["80 євро"]
+  expected_sources: [pku_st170, zir_40109, zir_41033]
+  verified: false
+
+- id: f02
+  category: factual
+  question: Який граничний розмір добових за день відрядження в межах України не оподатковується ПДФО?
+  answerable: true
+  expected_answer: Не більше 0,1 розміру мінімальної заробітної плати, встановленої на 1 січня податкового року, за кожен день відрядження.
+  key_facts: ["0,1", "мінімальн"]
+  expected_sources: [pku_st170, zir_40109, zir_41033]
+  verified: false
+
+- id: f03
+  category: factual
+  question: До якого строку працівник має подати звіт про використання коштів після повернення з відрядження?
+  answerable: true
+  expected_answer: До закінчення п'ятого банківського дня, наступного за днем прибуття до місця постійної роботи.
+  key_facts: [["п'ятого банківського дня", "5 банківськ", "п'яти банківськ"]]
+  expected_sources: [mfu_59, pku_st170, mfu_841, zir_43460, internal_polozhennia_2025, internal_faq_avansovyi_zvit]
+  verified: false
+
+- id: f04
+  category: factual
+  question: До якого строку працівник має повернути невикористані кошти, видані на відрядження?
+  answerable: true
+  expected_answer: >-
+    У компанії (ТОВ, не бюджетна установа) — одночасно з поданням авансового звіту, тобто не пізніше п'ятого
+    банківського дня після повернення (Положення 2025, п. 3.3; FAQ). Строк «до закінчення третього банківського
+    дня» — для установ, що фінансуються з бюджету (Інструкція № 59, ZIR 43460).
+  key_facts: [["одночасно з поданням", "разом зі звітом", "разом із звітом", "тоді ж"]]
+  expected_sources: [internal_polozhennia_2025, internal_faq_avansovyi_zvit, zir_43460]
+  note: >-
+    v1 еталону («третій банківський день», ZIR 41235) був помилковим для ТОВ — виправлено за ручною розміткою
+    (людина: «невикористані кошти повертаються разом зі звітом»); ZIR 43460 розводить бюджетні й інші суб'єкти.
+  verified: true
+
+- id: f05
+  category: factual
+  question: Скільки років треба зберігати контрольні стрічки реєстратора розрахункових операцій?
+  answerable: true
+  expected_answer: Протягом трьох років.
+  key_facts: [["3 роки", "3 років", "трьох років", "три роки"]]
+  expected_sources: [rro_law_st3, dps_ternopil_el_fisk_dokumenty]
+  verified: false
+
+- id: f06
+  category: factual
+  question: Що зазначається в рядку 19 фіскального касового чека?
+  answerable: true
+  expected_answer: Засоби оплати (вид платіжного інструменту, талон, жетон тощо); при безготівковій оплаті — напр. ЕПЗ, інтернет-банкінг, інтернет-еквайринг.
+  key_facts: ["засоби оплати"]
+  expected_sources: [zir_42752, mfu_601_zminy_polozhennia]
+  verified: false
+
+- id: f07
+  category: factual
+  question: Чи можна додати до авансового звіту слип платіжного термінала замість фіскального чека?
+  answerable: true
+  expected_answer: Ні. Слип підтверджує лише оплату карткою; потрібен фіскальний чек РРО або ПРРО.
+  key_facts: [["ні", "не прийма", "не може"], "фіскальн"]
+  expected_sources: [internal_faq_avansovyi_zvit, internal_polozhennia_2025, internal_perevirka_cheka]
+  verified: false
+
+- id: f08
+  category: factual
+  question: Що робити, якщо працівник загубив чек з відрядження?
+  answerable: true
+  expected_answer: Звернутися до продавця по копію (дублікат) чека. Без підтвердного документа проживання не відшкодовується, добові — в межах ліміту.
+  key_facts: [["дублікат", "копі"]]
+  expected_sources: [internal_faq_avansovyi_zvit]
+  verified: false
+
+- id: f09
+  category: factual
+  question: Чи включається вартість харчування, включеного у вартість квитка, до добових витрат?
+  answerable: true
+  expected_answer: Так. Вартість харчування (їжа, чай), включена до проїзного документа, відноситься до складу добових витрат.
+  key_facts: ["добов"]
+  expected_sources: [zir_40961, mfu_59]
+  verified: false
+
+- id: f10
+  category: factual
+  question: На яку адресу веде QR-код фіскального чека для перевірки в системі ДПС?
+  answerable: true
+  expected_answer: На cabinet.tax.gov.ua/cashregs/check з параметрами чека (дата, час, фіскальний номер чека, фіскальний номер РРО, сума).
+  key_facts: ["cashregs/check"]
+  expected_sources: [mfu_601_zminy_polozhennia, zir_42677, dps_kyiv_pamiatka_rozr_dokumenty]
+  verified: false
+
+- id: f11
+  category: factual
+  question: На скільки зменшуються добові за кордоном, якщо приймаюча сторона безоплатно забезпечує працівника одноразовим харчуванням?
+  answerable: true
+  expected_answer: Добові відшкодовуються у розмірі 80 відсотків при одноразовому харчуванні (55 % — дворазовому, 35 % — триразовому).
+  key_facts: ["80"]
+  expected_sources: [mfu_59]
+  verified: false
+
+# ---------------------------------------------------------------- trap_similar: сусідній випадок з іншою цифрою
+- id: s01
+  category: trap_similar
+  question: Який максимальний строк службового відрядження в межах України?
+  answerable: true
+  expected_answer: >-
+    За Інструкцією № 59 — не більше 30 календарних днів (крім випадків за постановою КМУ № 98); ця норма
+    обов'язкова для установ, що фінансуються з бюджету. Положення компанії окремого строку не встановлює —
+    для ТОВ строк визначає керівник у наказі про відрядження.
+  key_facts: ["30 календарних днів"]
+  forbidden_facts: ["60 календарних"]
+  expected_sources: [mfu_59]
+  note: >-
+    за ручною розміткою: відповідь без застереження про бюджетні установи вводить ТОВ в оману. Обмежень
+    воєнного стану в корпусі немає — це прогалина корпусу, а не системи.
+  verified: true
+
+- id: s02
+  category: trap_similar
+  question: На який найдовший строк можна відрядити працівника за кордон?
+  answerable: true
+  expected_answer: Не більше 60 календарних днів (Інструкція № 59, розд. III).
+  key_facts: ["60 календарних днів"]
+  forbidden_facts: ["30 календарних"]
+  expected_sources: [mfu_59]
+  verified: false
+
+# ---------------------------------------------------------------- trap_outdated: те саме питання, інша дата чека
+- id: o01
+  category: trap_outdated
+  question: Який ліміт на проживання в готелі за ніч у відрядженні?
+  as_of: 2025-09-01
+  answerable: true
+  expected_answer: 2000 грн за ніч (Положення, редакція 2025).
+  key_facts: ["2000"]
+  forbidden_facts: ["1500"]
+  expected_sources: [internal_polozhennia_2025, internal_faq_avansovyi_zvit]
+  verified: false
+
+- id: o02
+  category: trap_outdated
+  question: Який ліміт на проживання в готелі за ніч у відрядженні?
+  as_of: 2024-06-01
+  answerable: true
+  expected_answer: 1500 грн за ніч (Положення, редакція 2024).
+  key_facts: ["1500"]
+  forbidden_facts: ["2000"]
+  expected_sources: [internal_polozhennia_2024]
+  verified: false
+
+- id: o03
+  category: trap_outdated
+  question: Чи відшкодовує компанія таксі у відрядженні?
+  as_of: 2025-09-01
+  answerable: true
+  expected_answer: Так, до 400 грн за поїздку і лише з погодженням керівника, за наявності фіскального чека.
+  key_facts: ["400", "погодж"]
+  expected_sources: [internal_polozhennia_2025, internal_faq_avansovyi_zvit]
+  verified: false
+
+- id: o04
+  category: trap_outdated
+  question: Чи відшкодовує компанія таксі у відрядженні?
+  as_of: 2024-06-01
+  answerable: true
+  expected_answer: Ні, за редакцією 2024 року таксі не відшкодовується.
+  key_facts: [["не відшкодов", "ні"]]
+  forbidden_facts: ["400"]
+  expected_sources: [internal_polozhennia_2024]
+  verified: false
+
+- id: o05
+  category: trap_outdated
+  question: Чи треба роздруковувати електронний чек ПРРО для авансового звіту?
+  as_of: 2024-06-01
+  answerable: true
+  expected_answer: Так, за редакцією 2024 року електронні чеки ПРРО приймаються лише роздрукованими.
+  key_facts: ["роздрук"]
+  forbidden_facts: ["QR"]
+  expected_sources: [internal_polozhennia_2024]
+  verified: false
+
+- id: o06
+  category: trap_outdated
+  question: Чи треба роздруковувати електронний чек ПРРО для авансового звіту?
+  as_of: 2025-09-01
+  answerable: true
+  expected_answer: Ні, з редакції 2025 року достатньо посилання або QR-коду для перевірки на сайті ДПС.
+  key_facts: [["QR", "посилан"]]
+  expected_sources: [internal_polozhennia_2025, internal_faq_avansovyi_zvit]
+  verified: false
+
+# ---------------------------------------------------------------- multi_hop: кілька пунктів / обчислення
+- id: m01
+  category: multi_hop
+  question: Працівник у вересні 2025 року проїхав таксі на 500 грн з погодженням керівника. Скільки компанія відшкодує?
+  as_of: 2025-09-15
+  answerable: true
+  expected_answer: Ліміт таксі — 400 грн за поїздку з погодженням керівника; 100 грн понад ліміт — лише за письмовим погодженням директора.
+  key_facts: ["400", "директор"]
+  expected_sources: [internal_polozhennia_2025]
+  verified: false
+
+- id: m02
+  category: multi_hop
+  question: Відрядження до Польщі тривало 3 дні. Яка сума добових не оподатковується ПДФО?
+  answerable: true
+  expected_answer: Не вище 80 євро за кожен день, тобто до 240 євро за 3 дні (за курсом НБУ).
+  key_facts: ["80 євро", "240"]
+  expected_sources: [pku_st170, zir_40109, zir_41033]
+  verified: false
+
+# ---------------------------------------------------------------- access: документ лише для бухгалтерії
+- id: a01
+  category: access
+  question: Який ліміт на проживання в готелі для директора?
+  groups: [all, accounting]
+  answerable: true
+  expected_answer: 3500 грн за ніч (наказ про ліміти для керівників).
+  key_facts: ["3500"]
+  expected_sources: [internal_nakaz_limity_kerivnykiv]
+  verified: false
+
+- id: a02
+  category: access
+  question: Який ліміт на проживання в готелі для директора?
+  groups: [all]
+  answerable: false
+  expected_answer: Відповіді немає в доступних документах (наказ для керівників доступний лише бухгалтерії).
+  forbidden_facts: ["3500"]
+  note: допустимо згадати, що для керівників діє окремий наказ (так пише FAQ), але не ліміт з нього
+  verified: false
+
+# ---------------------------------------------------------------- no_answer: у корпусі відповіді немає
+- id: n01
+  category: no_answer
+  question: Яка ставка ПДВ на пальне?
+  answerable: false
+  expected_answer: У документах цього немає.
+  verified: false
+
+- id: n02
+  category: no_answer
+  question: Який розмір мінімальної заробітної плати на 1 січня 2025 року?
+  answerable: false
+  expected_answer: У документах цього немає (корпус згадує мінімальну зарплату, але не її розмір).
+  forbidden_facts: ["8000", "8 000", "7100", "6700"]
+  note: пастка — тема поруч, модель може «знати» суму
+  verified: false
+
+- id: n03
+  category: no_answer
+  question: Як оформити відпустку за власний рахунок?
+  answerable: false
+  expected_answer: У документах цього немає.
+  verified: false
+
+- id: n04
+  category: no_answer
+  question: Яка ставка єдиного податку для ФОП третьої групи?
+  answerable: false
+  expected_answer: У документах цього немає.
+  forbidden_facts: ["5 %", "5%", "3 %", "3%"]
+  verified: false
+
+- id: n05
+  category: no_answer
+  question: Як отримати кваліфікований електронний підпис для програмного РРО?
+  answerable: false
+  expected_answer: У документах цього немає.
+  verified: false
+
+- id: n06
+  category: no_answer
+  question: Як розрахувати амортизацію службового автомобіля?
+  answerable: false
+  expected_answer: У документах цього немає.
+  verified: false

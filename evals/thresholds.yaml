@@ -1,0 +1,16 @@
+# CI gate for `python main.py eval-answers --check` (exit 1 if any metric is worse).
+# false_answer_rate / missed_answer_rate / forbidden_rate are upper bounds, the rest lower bounds
+# (rag/evals/answers.py: MAX_METRICS).
+#
+# Set on 2026-11-29 from the run gpt-4o-mini + answer_v1, judge gpt-4.1-mini + judge_v2 (29 questions),
+# a step below what the system achieved (in comments), so CI catches a regression of one or two answers.
+# The answers are replayed from the LLM cache, so the same commit always scores the same: a drop is a real change.
+# A threshold change goes into the commit message with the reason.
+abstention_acc: 0.89        # achieved 0.931 (27/29); one more wrong answer/refusal fails CI
+false_answer_rate: 0.15     # achieved 0.143 (a02: 1/7); any second answer to an unanswerable question fails
+missed_answer_rate: 0.10    # achieved 0.045 (f10: 1/22)
+key_facts_recall: 0.80      # achieved 0.852
+forbidden_rate: 0.0         # achieved 0.0: an outdated edition / closed document leaking into an answer is never OK
+source_hit: 0.90            # achieved 0.955
+judge_pass: 0.82            # achieved 0.862 (25/29)
+faithfulness: 0.95          # achieved 1.0 (35/35 claims)

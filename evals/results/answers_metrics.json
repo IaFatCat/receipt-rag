@@ -1,0 +1,89 @@
+{
+ "metrics": {
+  "questions": 29,
+  "answerable": 22,
+  "unanswerable": 7,
+  "verified": 2,
+  "abstention_acc": 0.931,
+  "false_answer_rate": 0.143,
+  "missed_answer_rate": 0.045,
+  "key_facts_recall": 0.852,
+  "forbidden_rate": 0.0,
+  "source_hit": 0.955,
+  "judge_pass": 0.862,
+  "faithfulness": 1.0,
+  "claims": 35,
+  "gen_cost_per_1000_usd": 0.38,
+  "eval_cost_per_1000_usd": 0.814,
+  "avg_latency_s": 2.2,
+  "by_category": {
+   "factual": {
+    "n": 11,
+    "judge_pass": 0.727,
+    "abstention_acc": 0.909
+   },
+   "trap_similar": {
+    "n": 2,
+    "judge_pass": 1.0,
+    "abstention_acc": 1.0
+   },
+   "trap_outdated": {
+    "n": 6,
+    "judge_pass": 1.0,
+    "abstention_acc": 1.0
+   },
+   "multi_hop": {
+    "n": 2,
+    "judge_pass": 0.5,
+    "abstention_acc": 1.0
+   },
+   "access": {
+    "n": 2,
+    "judge_pass": 1.0,
+    "abstention_acc": 0.5
+   },
+   "no_answer": {
+    "n": 6,
+    "judge_pass": 1.0,
+    "abstention_acc": 1.0
+   }
+  },
+  "gate": {
+   "answerable_min_top": 0.051,
+   "unanswerable_max_top": 0.516,
+   "abstained_by_retrieval": 7,
+   "abstained_by_model": 0
+  }
+ },
+ "judge_calibration": {
+  "labeled": 29,
+  "agreement": 0.897,
+  "kappa": 0.514,
+  "confusion": {
+   "human_pass_judge_pass": 24,
+   "human_pass_judge_fail": 2,
+   "human_fail_judge_pass": 1,
+   "human_fail_judge_fail": 2
+  },
+  "disagreements": [
+   {
+    "id": "f03",
+    "human": "pass",
+    "judge": "fail",
+    "judge_reason": "Основна відповідь системи містить дві різні строки подання звіту (п'ятий та третій банківський день), що суперечить еталону, де вказано лише п'ятий банківський день, тому користувач не зрозуміє, який строк застосовувати."
+   },
+   {
+    "id": "s01",
+    "human": "fail",
+    "judge": "pass",
+    "judge_reason": "Система правильно вказала максимальний строк службового відрядження в межах України — не більше 30 календарних днів з винятками за постановою КМУ № 98, що збігається з еталоном."
+   },
+   {
+    "id": "m01",
+    "human": "pass",
+    "judge": "fail",
+    "judge_reason": "Система відшкодує 400 грн, але еталон вказує, що 100 грн понад ліміт відшкодовується лише за письмовим погодженням директора, що не враховано у відповіді системи."
+   }
+  ]
+ }
+}

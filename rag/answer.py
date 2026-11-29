@@ -110,7 +110,11 @@ def pack_context(hits: list[Hit], budget: int = CONTEXT_TOKENS) -> PackedContext
 
 def load_prompt(version: str = PROMPT_VERSION) -> dict[str, str]:
     """prompts/answer_<version>.md with '## system' and '## user' sections."""
-    text = (PROMPTS / f"answer_{version}.md").read_text(encoding="utf-8")
+    return load_prompt_file(f"answer_{version}")
+
+
+def load_prompt_file(name: str) -> dict[str, str]:
+    text = (PROMPTS / f"{name}.md").read_text(encoding="utf-8")
     parts = dict(re.findall(r"^## (system|user)\s*\n(.*?)(?=^## |\Z)", text, flags=re.M | re.S))
     return {k: v.strip() for k, v in parts.items()}
 
@@ -174,7 +178,7 @@ def short_section(section: str) -> str:
 
 async def answer(question: str, retriever: Retriever, client: OpenRouterClient, f: MetaFilter | None = None,
                  model: str = GEN_MODEL, prompt_version: str = PROMPT_VERSION) -> AnswerResult:
-    started, spent_before = time.perf_counter(), client.meter.cost_usd
+    started, spent_before = time.perf_counter(), client.meter.list_cost_usd
     f = f or MetaFilter()
     hits = await retriever.search(question, f, mode="hybrid_rerank", k=10)
     top = hits[0].score if hits else None
@@ -182,7 +186,7 @@ async def answer(question: str, retriever: Retriever, client: OpenRouterClient, 
                           prompt_version=prompt_version)
 
     def done(r: AnswerResult) -> AnswerResult:
-        r.cost_usd = client.meter.cost_usd - spent_before
+        r.cost_usd = client.meter.list_cost_usd - spent_before     # real price of this answer, cached or not
         r.latency_s = round(time.perf_counter() - started, 2)
         return r
 

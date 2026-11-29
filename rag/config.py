@@ -61,6 +61,7 @@ OPENROUTER_BASE_URL = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.
 GEN_MODEL = os.environ.get("GEN_MODEL", "openai/gpt-4o-mini")        # answers: cheap and fast
 JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "openai/gpt-4.1-mini")   # step 4: one class stronger than the generator
 PROMPT_VERSION = os.environ.get("PROMPT_VERSION", "v1")
+JUDGE_PROMPT_VERSION = os.environ.get("JUDGE_PROMPT_VERSION", "v2")   # prompts/judge_<v>.md
 PROMPTS = ROOT / "prompts"
 LLM_BUDGET_USD = float(os.environ.get("LLM_BUDGET_USD", "1.0"))     # hard stop per process: no runaway loops
 

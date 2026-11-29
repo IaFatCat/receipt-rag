@@ -10,15 +10,17 @@ Plain httpx instead of an SDK: one endpoint, and every failure mode is visible a
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, TypeVar
 
 import httpx
 from pydantic import BaseModel, ValidationError
 from tenacity import retry, retry_if_exception, stop_after_attempt, wait_random_exponential
 
-from .config import LLM_BUDGET_USD, OPENROUTER_API_KEY, OPENROUTER_BASE_URL
+from .config import INDEX, LLM_BUDGET_USD, OPENROUTER_API_KEY, OPENROUTER_BASE_URL
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -42,7 +44,9 @@ class CostMeter:
     prompt_tokens: int = 0
     completion_tokens: int = 0
     cached_tokens: int = 0
-    cost_usd: float = 0.0
+    cost_usd: float = 0.0             # actually paid in this run
+    list_cost_usd: float = 0.0        # what the run costs without the cache (paid + replayed): for "USD per 1000"
+    cache_hits: int = 0
     by_model: dict[str, float] = field(default_factory=dict)
 
     def check(self) -> None:
@@ -57,13 +61,13 @@ class CostMeter:
         self.cached_tokens += (usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0) or 0
         cost = float(usage.get("cost") or 0.0)
         self.cost_usd += cost
+        self.list_cost_usd += cost
         self.by_model[model] = self.by_model.get(model, 0.0) + cost
 
     def summary(self) -> str:
-        per_call = self.cost_usd / self.calls if self.calls else 0.0
-        return (f"{self.calls} calls, {self.prompt_tokens} prompt tok ({self.cached_tokens} cached), "
-                f"{self.completion_tokens} completion tok, {self.cost_usd:.4f} USD "
-                f"(~{per_call * 1000:.2f} USD per 1000 calls)")
+        return (f"{self.calls} paid calls + {self.cache_hits} from cache; {self.prompt_tokens} prompt tok "
+                f"({self.cached_tokens} provider-cached), {self.completion_tokens} completion tok; "
+                f"paid now {self.cost_usd:.4f} USD, full cost without cache {self.list_cost_usd:.4f} USD")
 
 
 def _transient(exc: BaseException) -> bool:
@@ -97,13 +101,39 @@ def strict_schema(model: type[BaseModel]) -> dict:
     return fix(schema)
 
 
+DEFAULT_LLM_CACHE = INDEX / "llm_cache.json"
+
+
+class LLMCache:
+    """{sha256(request): model output}. Same model + prompt + context = same request = no second payment.
+    Committed to the repository: CI re-scores the cached answers for free and only pays for what changed."""
+
+    def __init__(self, path: Path | None) -> None:
+        self.path = path
+        self.data: dict[str, dict] = {}
+        if path is not None and path.exists():
+            self.data = json.loads(path.read_text(encoding="utf-8"))
+        self.dirty = False
+
+    @staticmethod
+    def key(payload: dict) -> str:
+        stable = {k: payload[k] for k in ("model", "messages", "temperature", "max_tokens", "response_format")}
+        return hashlib.sha256(json.dumps(stable, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+    def save(self) -> None:
+        if self.dirty and self.path is not None:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            self.path.write_text(json.dumps(self.data, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+            self.dirty = False
+
+
 class OpenRouterClient:
     def __init__(self, meter: CostMeter | None = None, api_key: str = OPENROUTER_API_KEY,
                  base_url: str = OPENROUTER_BASE_URL, timeout: float = 120,
-                 transport: httpx.AsyncBaseTransport | None = None) -> None:
-        if not api_key and transport is None:
-            raise LLMError("OPENROUTER_API_KEY is not set: add it to .env")
+                 transport: httpx.AsyncBaseTransport | None = None, cache: LLMCache | None = None) -> None:
         self.meter = meter or CostMeter()
+        self.cache = cache or LLMCache(None)
+        self._has_key = bool(api_key) or transport is not None
         self._headers = {"Authorization": f"Bearer {api_key}", "X-Title": "receipt-rag (course project)"}
         self._base, self._timeout, self._transport = base_url, timeout, transport
 
@@ -144,11 +174,26 @@ class OpenRouterClient:
                 "provider": {"require_parameters": True},    # route only to providers that honour json_schema
                 "usage": {"include": True},                   # real cost of the call in the response
             }
-            data = await self._post(payload)
-            self.meter.add(model, data.get("usage") or {})
-            content = data["choices"][0]["message"].get("content") or ""
+            key = LLMCache.key(payload)
+            cost = 0.0
+            if key in self.cache.data:
+                content, cost = self.cache.data[key]["content"], self.cache.data[key].get("cost", 0.0)
+                self.meter.cache_hits += 1
+                self.meter.list_cost_usd += cost
+            else:
+                if not self._has_key:
+                    raise LLMError("OPENROUTER_API_KEY is not set (and the answer is not cached): add it to .env")
+                data = await self._post(payload)
+                usage = data.get("usage") or {}
+                self.meter.add(model, usage)
+                cost = float(usage.get("cost") or 0.0)
+                content = data["choices"][0]["message"].get("content") or ""
             try:
-                return schema.model_validate(json.loads(content), context=validation_context or {})
+                parsed = schema.model_validate(json.loads(content), context=validation_context or {})
+                if key not in self.cache.data:
+                    self.cache.data[key] = {"model": model, "content": content, "cost": cost}
+                    self.cache.dirty = True
+                return parsed
             except (json.JSONDecodeError, ValidationError) as e:
                 last_error = str(e)[:800]
                 msgs = msgs + [{"role": "assistant", "content": content},
